@@ -301,6 +301,21 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "fill-extrusion-opacity": 1,
         },
       });
+      instance.addSource("pathway-corridors", {
+        type: "geojson",
+        data: "/api/pathways",
+      });
+      instance.addLayer({
+        id: "pathway-corridors-fill",
+        type: "fill",
+        source: "pathway-corridors",
+        slot: "top",
+        paint: {
+          "fill-color": "#ffffff",
+          "fill-opacity": 0.96,
+          "fill-outline-color": "#ffffff",
+        },
+      });
       instance.addSource("locations", {
         type: "geojson",
         data: {
