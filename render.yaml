@@ -3,7 +3,7 @@ services:
     name: fanmap
     runtime: node
     plan: free
-    region: virginia
+    region: ohio
     branch: main
     autoDeployTrigger: commit
     buildCommand: npm --prefix frontend ci --include=dev && npm --prefix frontend run build
