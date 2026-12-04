@@ -557,6 +557,18 @@
       "name": "Taxi waiting",
       "category": "parking",
       "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19927454759652,
+        43.01163473962427
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
       "id": "place-c8a1fe14-8f61-4134-93ac-ba8e78b905e7",
       "name": "Mend",
       "category": "room",
@@ -565,8 +577,6 @@
     "geometry": {
       "type": "Point",
       "coordinates": [
-        -81.19927454759652,
-        43.01163473962427
         -81.19851910278253,
         43.01197132138191
       ]

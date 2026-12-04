@@ -4,13 +4,28 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
-import { AuthStore, hashSessionToken, SESSION_MAX_AGE } from "../lib/auth/database.ts";
+import { AuthStore, getAuthStore, hashSessionToken, SESSION_MAX_AGE } from "../lib/auth/database.ts";
 import { createAuthHandlers, isSameOrigin } from "../lib/auth/http.ts";
 import { createAuthLimits, RateLimiter } from "../lib/auth/limiter.ts";
 import { hashPassword, PasswordWorkBusyError, verifyPassword } from "../lib/auth/password.ts";
 
 const password = "a simple lengthy passphrase";
 const origin = "http://localhost:3000";
+
+test("Render requires Turso credentials before opening the database", () => {
+  const previous = { RENDER: process.env.RENDER, TURSO_DATABASE_URL: process.env.TURSO_DATABASE_URL, TURSO_AUTH_TOKEN: process.env.TURSO_AUTH_TOKEN };
+  try {
+    process.env.RENDER = "true";
+    delete process.env.TURSO_DATABASE_URL;
+    delete process.env.TURSO_AUTH_TOKEN;
+    assert.throws(() => getAuthStore(), /TURSO_DATABASE_URL/);
+  } finally {
+    for (const [name, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  }
+});
 
 function request(path: string, body?: unknown, cookie?: string, headers: Record<string, string> = {}) {
   return new Request(`${origin}/api/auth/${path}`, {
@@ -52,33 +67,33 @@ test("password work has a bounded concurrency instead of an unbounded queue", as
   assert.equal(await verifyPassword(password, await hashPassword(password)), true);
 });
 
-test("SQLite normalizes email, enforces uniqueness, persists roles, and keeps only session digests", () => {
+test("SQLite normalizes email, enforces uniqueness, persists roles, and keeps only session digests", async () => {
   const directory = mkdtempSync(join(tmpdir(), "fanmap-auth-test-"));
   const path = join(directory, "auth.sqlite");
   let store = new AuthStore(path);
   try {
-    const user = store.createUser("  Person@Example.COM ", "test-hash", 1000);
+    const user = await store.createUser("  Person@Example.COM ", "test-hash", 1000);
     assert.equal(user.email, "person@example.com");
     assert.equal(user.role, "registered");
-    assert.throws(() => store.createUser("PERSON@example.com", "another-hash"));
-    const session = store.createSession(user.id, 1000);
+    await assert.rejects(() => store.createUser("PERSON@example.com", "another-hash"));
+    const session = await store.createSession(user.id, 1000);
     assert.equal(session.token.length, 43);
-    const rows = store.database.prepare("SELECT * FROM sessions").all();
+    const rows = (await (await store.database()).execute("SELECT * FROM sessions")).rows;
     assert.equal(rows.length, 1);
     assert.equal(rows[0].token_hash, hashSessionToken(session.token));
     assert.equal(JSON.stringify(rows).includes(session.token), false);
-    assert.deepEqual(store.findSession(session.token, 1001), user);
-    assert.equal(store.findSession(session.token, 1000 + SESSION_MAX_AGE * 1000), null);
-    assert.equal(store.findSession("invalid", 1001), null);
-    assert.equal(store.promoteAdmin(" PERSON@EXAMPLE.COM ", 2000), true);
-    assert.equal(store.findSession(session.token, 2001)?.role, "admin");
-    assert.equal(store.promoteAdmin("missing@example.com"), false);
+    assert.deepEqual((await store.findSession(session.token, 1001)), user);
+    assert.equal((await store.findSession(session.token, 1000 + SESSION_MAX_AGE * 1000)), null);
+    assert.equal((await store.findSession("invalid", 1001)), null);
+    assert.equal((await store.promoteAdmin(" PERSON@EXAMPLE.COM ", 2000)), true);
+    assert.equal((await store.findSession(session.token, 2001))?.role, "admin");
+    assert.equal((await store.promoteAdmin("missing@example.com")), false);
 
     store.close();
     store = new AuthStore(path);
-    assert.equal(store.findUser(user.email)?.role, "admin");
-    store.revokeSession(session.token);
-    assert.equal(store.findSession(session.token, 2001), null);
+    assert.equal((await store.findUser(user.email))?.role, "admin");
+    await store.revokeSession(session.token);
+    assert.equal((await store.findSession(session.token, 2001)), null);
   } finally {
     store.close();
     assert.equal(dirname(resolve(directory)), resolve(tmpdir()));
@@ -94,7 +109,7 @@ test("signup, login, current-session, logout and rotation honor the API contract
     const guest = await handlers.session(request("session"));
     assert.deepEqual(await guest.json(), { user: null });
     assert.equal(guest.headers.get("set-cookie"), null);
-    assert.equal(store.database.prepare("SELECT COUNT(*) AS count FROM users").get()?.count, 0);
+    assert.equal((await (await store.database()).execute("SELECT COUNT(*) AS count FROM users")).rows[0]?.count, 0);
 
     const signup = await handlers.signup(request("signup", { email: " New@Example.COM ", password }));
     assert.equal(signup.status, 201);
@@ -110,7 +125,7 @@ test("signup, login, current-session, logout and rotation honor the API contract
     assert.equal(duplicate.status, 409);
     const chooseAdmin = await handlers.signup(request("signup", { email: "evil@example.com", password, role: "admin" }));
     assert.equal(chooseAdmin.status, 400);
-    assert.equal(store.findUser("evil@example.com"), null);
+    assert.equal((await store.findUser("evil@example.com")), null);
 
     const wrong = await handlers.login(request("login", { email: user.email, password: "the wrong lengthy passphrase" }));
     const unknown = await handlers.login(request("login", { email: "unknown@example.com", password }));
@@ -167,7 +182,7 @@ test("mutation origins, JSON bodies and password lengths are validated before ac
     assert.equal(oversized.status, 413);
     const malformed = new Request(`${origin}/api/auth/signup`, { method: "POST", headers: { origin, "content-type": "application/json" }, body: "{" });
     assert.equal((await handlers.signup(malformed)).status, 400);
-    assert.equal(store.database.prepare("SELECT COUNT(*) AS count FROM users").get()?.count, 0);
+    assert.equal((await (await store.database()).execute("SELECT COUNT(*) AS count FROM users")).rows[0]?.count, 0);
   } finally {
     store.close();
   }
@@ -194,12 +209,12 @@ test("rate limits expire, cap key storage, and auth returns 429 with a retry del
   }
 });
 
-test("trusted admin CLI loads .env.local and promotes only an existing account", () => {
+test("trusted admin CLI loads .env.local and promotes only an existing account", async () => {
   const directory = mkdtempSync(join(tmpdir(), "fanmap-auth-test-"));
   const path = join(directory, "configured.sqlite");
   let store = new AuthStore(path);
   try {
-    store.createUser("admin@example.com", "test-hash");
+    await store.createUser("admin@example.com", "test-hash");
     store.close();
     writeFileSync(join(directory, ".env.local"), "FANMAP_AUTH_DB=configured.sqlite\n");
     const environment = { ...process.env };
@@ -210,12 +225,12 @@ test("trusted admin CLI loads .env.local and promotes only an existing account",
     });
     assert.equal(promote.status, 0, promote.stderr);
     store = new AuthStore(path);
-    assert.equal(store.findUser("admin@example.com")?.role, "admin");
+    assert.equal((await store.findUser("admin@example.com"))?.role, "admin");
     const missing = spawnSync(process.execPath, [script, "missing@example.com"], {
       cwd: directory, env: environment, encoding: "utf8",
     });
     assert.equal(missing.status, 1);
-    assert.equal(store.findUser("missing@example.com"), null);
+    assert.equal((await store.findUser("missing@example.com")), null);
   } finally {
     // The first handle may already be closed if a subprocess assertion failed.
     try { store.close(); } catch {}
@@ -230,10 +245,10 @@ test("local admins sign in by username with a hashed password, while signup keep
   const handlers = createAuthHandlers(() => store, createAuthLimits());
   try {
     const localPassword = "local-test";
-    const user = store.setLocalAdmin("admin", await hashPassword(localPassword));
+    const user = await store.setLocalAdmin("admin", await hashPassword(localPassword));
     assert.equal(user.username, "admin");
     assert.equal(user.role, "admin");
-    assert.notEqual(store.findUser("admin")?.password_hash, localPassword);
+    assert.notEqual((await store.findUser("admin"))?.password_hash, localPassword);
     const login = await handlers.login(request("login", { email: " ADMIN ", password: localPassword }));
     assert.equal(login.status, 200);
     assert.deepEqual(await login.json(), { user });
@@ -243,7 +258,7 @@ test("local admins sign in by username with a hashed password, while signup keep
     assert.equal((await handlers.signup(request("signup", { email: "admin", password }))).status, 400);
     assert.equal((await handlers.signup(request("signup", { email: "new@example.com", password: localPassword }))).status, 400);
     assert.equal((await handlers.signup(request("signup", { email: "new@example.com", password, username: "admin" }))).status, 400);
-    const reset = store.setLocalAdmin("ADMIN", await hashPassword("replacement"));
+    const reset = await store.setLocalAdmin("ADMIN", await hashPassword("replacement"));
     assert.equal(reset.id, user.id);
     assert.deepEqual(await (await handlers.session(request("session", undefined, cookie))).json(), { user: null });
   } finally {

@@ -55,7 +55,7 @@ function placeId(request: Request): string {
 export function createPlaceHandlers(store: () => AuthStore = getAuthStore, files?: PlaceFiles) {
   async function mutate(request: Request, method: "POST" | "PATCH" | "DELETE") {
     try {
-      const denied = requireAdmin(request, store);
+      const denied = await requireAdmin(request, store);
       if (denied) return denied;
       if (method === "DELETE") {
         return await deletePlace(placeId(request), files)
