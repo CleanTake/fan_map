@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fanmap
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm --prefix frontend ci --include=dev && npm --prefix frontend run build
+    startCommand: npm --prefix frontend start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.19.0
+      - key: NEXT_PUBLIC_MAPBOX_TOKEN
+        sync: false
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: FANMAP_AUTH_ORIGIN
+        sync: false

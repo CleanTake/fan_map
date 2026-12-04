@@ -136,9 +136,8 @@ export function createAuthHandlers(store: () => AuthStore, limits: AuthLimits) {
     return input;
   }
 
-  function signedIn(request: Request, database: AuthStore, user: AuthUser, status = 200): Response {
-    const session = database.createSession(user.id);
-    database.revokeSession(readSessionToken(request));
+  async function signedIn(request: Request, database: AuthStore, user: AuthUser, status = 200): Promise<Response> {
+    const session = await database.createSession(user.id, Date.now(), readSessionToken(request));
     const response = json({ user }, status);
     response.headers.set("Set-Cookie", cookieValue(session.token, session.expires));
     return response;
@@ -149,18 +148,18 @@ export function createAuthHandlers(store: () => AuthStore, limits: AuthLimits) {
       try {
         const { email, password } = await credentials(request, true);
         const database = store();
-        if (database.findUser(email)) throw new HttpError(409, "An account with this email already exists. Sign in instead.");
+        if (await database.findUser(email)) throw new HttpError(409, "An account with this email already exists. Sign in instead.");
         const passwordHash = await hashPassword(password);
         let user: AuthUser;
         try {
-          user = database.createUser(email, passwordHash);
+          user = await database.createUser(email, passwordHash);
         } catch (error) {
           // Another request may have created the same normalized address while
           // scrypt was running. The database's unique constraint is authoritative.
-          if (database.findUser(email)) throw new HttpError(409, "An account with this email already exists. Sign in instead.");
+          if (await database.findUser(email)) throw new HttpError(409, "An account with this email already exists. Sign in instead.");
           throw error;
         }
-        return signedIn(request, database, user, 201);
+        return await signedIn(request, database, user, 201);
       } catch (error) {
         return failure(error);
       }
@@ -170,11 +169,11 @@ export function createAuthHandlers(store: () => AuthStore, limits: AuthLimits) {
       try {
         const { email, password } = await credentials(request);
         const database = store();
-        const account = database.findUser(email);
+        const account = await database.findUser(email);
         const valid = await verifyPassword(password, account?.password_hash ?? DUMMY_PASSWORD_HASH);
         if (!account || !valid) throw new HttpError(401, "Email, username or password is incorrect.");
         const user: AuthUser = { id: account.id, email: account.email, role: account.role, ...(account.username ? { username: account.username } : {}) };
-        return signedIn(request, database, user);
+        return await signedIn(request, database, user);
       } catch (error) {
         return failure(error);
       }
@@ -184,7 +183,7 @@ export function createAuthHandlers(store: () => AuthStore, limits: AuthLimits) {
       try {
         requireSameOrigin(request);
         const token = readSessionToken(request);
-        if (token) store().revokeSession(token);
+        if (token) await store().revokeSession(token);
         const response = json({ ok: true });
         response.headers.set("Set-Cookie", cookieValue(""));
         return response;
@@ -196,7 +195,7 @@ export function createAuthHandlers(store: () => AuthStore, limits: AuthLimits) {
     async session(request: Request): Promise<Response> {
       try {
         const token = readSessionToken(request);
-        return json({ user: token ? store().findSession(token) : null });
+        return json({ user: token ? await store().findSession(token) : null });
       } catch (error) {
         return failure(error);
       }

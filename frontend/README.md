@@ -31,6 +31,24 @@ database and its journal files are ignored by Git. `FANMAP_AUTH_DB` can select
 another file; relative paths resolve from the frontend working directory. The
 server and admin command both load the Next.js environment files.
 
+## Deploy on Render
+
+The root `render.yaml` runs one Node.js web service on Render Free from `main`.
+Create a Turso database and provide its `libsql://` URL and database write token
+as `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Render needs both variables.
+Set `NEXT_PUBLIC_MAPBOX_TOKEN` for the map and `FANMAP_AUTH_ORIGIN` to the exact
+public HTTPS origin. Update the origin when switching to a custom domain.
+
+The app initializes the Turso schema on first use. Accounts, sessions, favorites,
+reports, and map changes persist there across Render restarts. The committed map
+catalog supplies the initial locations. Turso stores additions, edits and
+deletions by location ID. A new Turso database starts with an empty account and
+report history. Local development continues to use the existing SQLite database
+and writable map files when the Turso variables are absent.
+
+Render Free can sleep when idle. Authentication and report rate limits are held
+in the running application process.
+
 ## Create an administrator
 
 First create a regular account through `/sign-up`. From this directory, run:
@@ -96,9 +114,9 @@ without creating map pins or distance lines. The merge does not geocode or estim
 location coordinates. Regenerate the curated export after
 editing its catalog; see `../data/README.md` for that workflow.
 
-The JSON store is intended for local development or a single persistent Node.js
-server. Serverless deployments require a persistent database instead of the local
-JSON repository, alongside persistent storage for accounts and favorites.
+The JSON store is used for local development and can also run on a single
+Node.js server with a persistent disk. On Render, live edits use Turso and the
+JSON files supply the original catalog.
 
 ## Authentication
 
@@ -147,11 +165,10 @@ server operations must check the current user and role themselves.
 
 Rate limiting is intentionally simple and per process: 60 submissions per minute
 across the instance and eight submissions per email per ten minutes, with bounded
-key storage. At most two scrypt jobs run concurrently. For production, run one
-Node server with a persistent writable disk for SQLite, and back up the database.
-Ephemeral or multi-instance hosting requires a shared database and shared rate
-limiter before deployment. Password resets and email verification are outside
-this initial implementation.
+key storage. At most two scrypt jobs run concurrently. The Render deployment runs
+one Node instance with Turso. Multi-instance hosting also requires a shared rate
+limiter. Password resets and email verification are outside this initial
+implementation.
 
 ## Saved locations
 
@@ -160,7 +177,7 @@ list in the sidebar opens saved locations and has a remove button for each one.
 Opening a favorite restores its category and recenters the map when coordinates
 are available. Guests can continue exploring the map and are
 invited to sign in or create an account to save locations. Favorites persist in
-the same SQLite database as accounts; existing databases gain the table
+the same database as accounts. Existing databases gain the table
 automatically without a separate migration command.
 
 Every favorites endpoint requires a valid session and derives the account from
@@ -197,8 +214,8 @@ on the map, and choose **Mark resolved** or **Reopen report**. Resolving a repor
 changes its tracking status; location changes are made through the existing map
 editor. Use **Refresh** to fetch new reports. Lists are paginated at 25 reports.
 
-Reports use the same `.data/auth.sqlite` database (or `FANMAP_AUTH_DB`) as accounts
-and favorites. The table is added automatically to existing databases. No separate
+Reports use the same database as accounts and favorites. The table is added
+automatically to existing databases. No separate
 database, migration command, or seed is needed. Location IDs and the submitted
 location names are preserved even if a location is later renamed or deleted.
 Report descriptions are visible only to admins, and reports do not change map data.
