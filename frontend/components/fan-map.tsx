@@ -275,11 +275,40 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           features: visiblePlacesRef.current.filter(isMappedPoint),
         },
       });
+      instance.addSource("entrances", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: visiblePlacesRef.current
+            .filter((place) => place.properties.category === "entrance")
+            .filter(isMappedPoint),
+        },
+        cluster: true,
+        clusterRadius: 30,
+        clusterMaxZoom: 15,
+      });
+      instance.addSource("parking", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: visiblePlacesRef.current
+            .filter((place) => place.properties.category === "parking")
+            .filter(isMappedPoint),
+        },
+        cluster: true,
+        clusterRadius: 30,
+        clusterMaxZoom: 15,
+      });
       instance.addLayer({
         id: "locations-layer",
         type: "symbol",
         source: "locations",
-        filter: ["!=", ["get", "category"], "building"],
+        filter: [
+          "all",
+          ["!=", ["get", "category"], "building"],
+          ["!=", ["get", "category"], "entrance"],
+          ["!=", ["get", "category"], "parking"],
+        ],
         layout: {
           "icon-image": [
             "match",
@@ -314,6 +343,62 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "line-color": "#c8102e",
           "line-width": 5,
           "line-opacity": 0.85,
+        },
+      });
+      instance.addLayer({
+        id: "entrance-clusters",
+        type: "symbol",
+        source: "entrances",
+        filter: ["has", "point_count"],
+        layout: {
+          "icon-image": "entrance-door",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+        },
+      });
+      instance.addLayer({
+        id: "entrance-unclustered-layer",
+        type: "symbol",
+        source: "entrances",
+        filter: ["!", ["has", "point_count"]],
+        layout: {
+          "icon-image": "entrance-door",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+        },
+      });
+      instance.addLayer({
+        id: "parking-clusters",
+        type: "symbol",
+        source: "parking",
+        filter: ["has", "point_count"],
+        layout: {
+          "icon-image": "parking",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+        },
+      });
+      instance.addLayer({
+        id: "parking-unclustered-layer",
+        type: "symbol",
+        source: "parking",
+        filter: ["!", ["has", "point_count"]],
+        layout: {
+          "icon-image": "parking",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
         },
       });
       instance.addLayer({
@@ -361,6 +446,70 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           setLocationChoice(feature.properties.name);
         }
       });
+      instance.on("click", "entrance-clusters", (event) => {
+        const cluster = event.features?.[0];
+        const clusterId = cluster?.properties?.cluster_id;
+        if (typeof clusterId !== "number" || cluster?.geometry.type !== "Point") return;
+        const source = instance.getSource("entrances") as
+          | mapboxgl.GeoJSONSource
+          | undefined;
+        if (!source) {
+          console.error("Could not find the entrance cluster source.");
+          return;
+        }
+        const center = cluster.geometry.coordinates as [number, number];
+        source.getClusterExpansionZoom(clusterId, (error, zoom) => {
+          if (error) {
+            console.error("Could not expand the entrance cluster:", error);
+            return;
+          }
+          if (typeof zoom !== "number") {
+            console.error("Could not determine the entrance cluster expansion zoom.");
+            return;
+          }
+          instance.easeTo({ center, zoom });
+        });
+      });
+      instance.on("click", "entrance-unclustered-layer", (event) => {
+        const id = event.features?.[0]?.properties?.id;
+        const feature = placesRef.current.find((place) => place.properties.id === id);
+        if (feature && !deletedPlaceIdsRef.current.includes(feature.properties.id)) {
+          setSelectedLocation(feature);
+          setLocationChoice(feature.properties.name);
+        }
+      });
+      instance.on("click", "parking-clusters", (event) => {
+        const cluster = event.features?.[0];
+        const clusterId = cluster?.properties?.cluster_id;
+        if (typeof clusterId !== "number" || cluster?.geometry.type !== "Point") return;
+        const source = instance.getSource("parking") as
+          | mapboxgl.GeoJSONSource
+          | undefined;
+        if (!source) {
+          console.error("Could not find the parking cluster source.");
+          return;
+        }
+        const center = cluster.geometry.coordinates as [number, number];
+        source.getClusterExpansionZoom(clusterId, (error, zoom) => {
+          if (error) {
+            console.error("Could not expand the parking cluster:", error);
+            return;
+          }
+          if (typeof zoom !== "number") {
+            console.error("Could not determine the parking cluster expansion zoom.");
+            return;
+          }
+          instance.easeTo({ center, zoom });
+        });
+      });
+      instance.on("click", "parking-unclustered-layer", (event) => {
+        const id = event.features?.[0]?.properties?.id;
+        const feature = placesRef.current.find((place) => place.properties.id === id);
+        if (feature && !deletedPlaceIdsRef.current.includes(feature.properties.id)) {
+          setSelectedLocation(feature);
+          setLocationChoice(feature.properties.name);
+        }
+      });
       instance.on("click", "building-locations-layer", (event) => {
         const id = event.features?.[0]?.properties?.id;
         const feature = placesRef.current.find((place) => place.properties.id === id);
@@ -375,15 +524,40 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       instance.on("mouseenter", "building-locations-layer", () => {
         instance.getCanvas().style.cursor = "pointer";
       });
+      instance.on("mouseenter", [
+        "entrance-clusters",
+        "entrance-unclustered-layer",
+        "parking-clusters",
+        "parking-unclustered-layer",
+      ], () => {
+        instance.getCanvas().style.cursor = "pointer";
+      });
       instance.on("mouseleave", "locations-layer", () => {
         instance.getCanvas().style.cursor = "";
       });
       instance.on("mouseleave", "building-locations-layer", () => {
         instance.getCanvas().style.cursor = "";
       });
+      instance.on("mouseleave", [
+        "entrance-clusters",
+        "entrance-unclustered-layer",
+        "parking-clusters",
+        "parking-unclustered-layer",
+      ], () => {
+        instance.getCanvas().style.cursor = "";
+      });
       instance.on("click", (event) => {
         if (!adminUnlockedRef.current) return;
-        if (instance.queryRenderedFeatures(event.point, { layers: ["locations-layer", "building-locations-layer"] }).length) return;
+        if (instance.queryRenderedFeatures(event.point, {
+          layers: [
+            "locations-layer",
+            "building-locations-layer",
+            "entrance-clusters",
+            "entrance-unclustered-layer",
+            "parking-clusters",
+            "parking-unclustered-layer",
+          ],
+        }).length) return;
         setSelectedLocation(null);
         setLocationChoice("");
         setEditingPlaceId(null);
@@ -429,6 +603,28 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         features: visiblePlaces.filter(isMappedPoint),
       });
     }
+    const entranceSource = map.current?.getSource("entrances") as
+      | mapboxgl.GeoJSONSource
+      | undefined;
+    if (entranceSource) {
+      entranceSource.setData({
+        type: "FeatureCollection",
+        features: visiblePlaces
+          .filter((place) => place.properties.category === "entrance")
+          .filter(isMappedPoint),
+      });
+    }
+    const parkingSource = map.current?.getSource("parking") as
+      | mapboxgl.GeoJSONSource
+      | undefined;
+    if (parkingSource) {
+      parkingSource.setData({
+        type: "FeatureCollection",
+        features: visiblePlaces
+          .filter((place) => place.properties.category === "parking")
+          .filter(isMappedPoint),
+      });
+    }
   }, [places, deletedPlaceIds, visiblePlaces]);
 
   useEffect(() => {
@@ -437,6 +633,8 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       instance.setFilter("locations-layer", [
         "all",
         ["!=", ["get", "category"], "building"],
+        ["!=", ["get", "category"], "entrance"],
+        ["!=", ["get", "category"], "parking"],
         ["in", ["get", "category"], ["literal", selectedCategories]],
       ]);
     }
