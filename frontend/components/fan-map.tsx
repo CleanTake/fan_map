@@ -328,7 +328,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "icon-allow-overlap": true,
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
         },
       });
       instance.addSource("route-line", {
@@ -356,7 +356,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "icon-allow-overlap": true,
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
         },
       });
       instance.addLayer({
@@ -370,7 +370,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "icon-allow-overlap": true,
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
         },
       });
       instance.addLayer({
@@ -384,7 +384,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "icon-allow-overlap": true,
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
         },
       });
       instance.addLayer({
@@ -398,7 +398,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "icon-allow-overlap": true,
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
         },
       });
       instance.addLayer({
