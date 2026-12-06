@@ -290,6 +290,29 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         },
       });
       instance.addLayer({
+        id: "building-location-labels-layer",
+        type: "symbol",
+        source: "locations",
+        filter: ["==", ["get", "category"], "building"],
+        layout: {
+          "text-field": [
+            "case",
+            ["==", ["slice", ["get", "name"], 0, 9], "Building "],
+            ["slice", ["get", "name"], 9],
+            ["get", "name"],
+          ],
+          "text-size": 10,
+          "text-anchor": "center",
+          "text-allow-overlap": true,
+        },
+        paint: {
+          "text-color": "#ffffff",
+          "text-halo-color": "#526678",
+          "text-halo-width": 1,
+          "text-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
+        },
+      });
+      instance.addLayer({
         id: "locations-layer",
         type: "symbol",
         source: "locations",
