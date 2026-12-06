@@ -285,8 +285,8 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "circle-color": "#526678",
           "circle-stroke-color": "#ffffff",
           "circle-stroke-width": 2,
-          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
-          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
+          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
+          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
         },
       });
       instance.addLayer({
@@ -309,7 +309,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "text-color": "#ffffff",
           "text-halo-color": "#526678",
           "text-halo-width": 1,
-          "text-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
+          "text-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
         },
       });
       instance.addLayer({
@@ -336,7 +336,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "icon-allow-overlap": true,
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0.1, 16.5, 1],
         },
       });
       instance.addSource("route-line", {
