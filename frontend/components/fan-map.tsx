@@ -215,7 +215,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       center: [-81.2008, 43.0135],
       zoom: 16.2,
       pitch: 0,
-      bearing: -22,
+      bearing: -21.5,
       antialias: true,
     });
     map.current = instance;
