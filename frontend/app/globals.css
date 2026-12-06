@@ -226,7 +226,7 @@ legend { padding: 0 0 9px; font-size: .68rem; letter-spacing: .08em; color: var(
 .filter-icon { flex: 0 0 22px; width: 22px; height: 22px; object-fit: contain; }
 .filter-icon-placeholder { position: relative; flex: 0 0 22px; width: 22px; height: 22px; }
 .filter-icon-placeholder::after { position: absolute; top: 6px; left: 6px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #526678; box-shadow: 0 0 0 1px #526678; content: ""; }
-.filter-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-label { min-width: 0; text-wrap: wrap; }
 .icon-attribution { margin: 9px 0 0; color: var(--muted); font-size: .65rem; line-height: 1.4; }
 .icon-attribution a { color: inherit; }
 .map-panel { position: relative; min-height: 640px; background: #dce8e6; }

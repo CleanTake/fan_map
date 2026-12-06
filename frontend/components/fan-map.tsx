@@ -29,7 +29,7 @@ const categories: { id: Category; label: string }[] = [
   { id: "bicycle", label: "Bicycle parking" },
   { id: "motorcycle", label: "Motorcycle parking" },
   { id: "electric-vehicle", label: "Electric vehicle charging" },
-  { id: "taxi", label: "Taxi stands" },
+  { id: "taxi", label: "Taxi Waiting" },
   { id: "food", label: "Food" },
   { id: "retail", label: "Retail" },
   { id: "service", label: "Services" },
