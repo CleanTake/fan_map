@@ -15,7 +15,7 @@ if (process.env.NODE_ENV === "production") {
 } else {
   const store = getAuthStore();
   try {
-    const user = store.setLocalAdmin(username, await hashPassword(password));
+    const user = await store.setLocalAdmin(username, await hashPassword(password));
     console.log(`Local administrator ${user.username} is ready. Sign in at /sign-in.`);
   } finally {
     store.close();

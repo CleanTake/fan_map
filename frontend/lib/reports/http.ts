@@ -61,9 +61,9 @@ export function createReportHandlers(
   locations: () => Promise<LocationFeature[]> = async () => (await readPlaceState()).places,
   limits = createReportLimits(),
 ) {
-  function administrator(request: Request) {
+  async function administrator(request: Request) {
     const database = store();
-    const user = database.findSession(readSessionToken(request));
+    const user = await database.findSession(readSessionToken(request));
     if (!user) throw new ReportError(401, "Sign in as an administrator to track reports.");
     if (user.role !== "admin") throw new ReportError(403, "Administrator access is required to track reports.");
     return { database, user };
@@ -74,7 +74,7 @@ export function createReportHandlers(
       try {
         requireOrigin(request);
         const database = store();
-        const user = database.findSession(readSessionToken(request));
+        const user = await database.findSession(readSessionToken(request));
         if (user?.role === "admin") throw new ReportError(403, "Administrators can edit locations directly. Reporting is for guests and registered users.");
         if (!limits.global.consume("reports") || !limits.submitter.consume(user ? `user:${user.id}` : "guests")) {
           throw new ReportError(429, "Too many reports. Please try again in a minute.");
@@ -86,33 +86,33 @@ export function createReportHandlers(
         }
         const location = (await locations()).find((place) => place.properties.id === body.locationId);
         if (!location) throw new ReportError(404, "This location is no longer available to report. Please refresh the map.");
-        const id = createReport(database, location, body.message.trim(), user);
+        const id = await createReport(database, location, body.message.trim(), user);
         return json({ id, status: "open" }, 201);
       } catch (error) { return failure(error); }
     },
 
     async list(request: Request): Promise<Response> {
       try {
-        const { database } = administrator(request);
+        const { database } = await administrator(request);
         const params = new URL(request.url).searchParams;
         const status = params.get("status") ?? "open";
         const rawPage = params.get("page") ?? "1";
         if (!["open", "resolved", "all"].includes(status) || !/^[1-9]\d{0,6}$/.test(rawPage)) {
           throw new ReportError(400, "Choose a valid report status and page.");
         }
-        return json(listReports(database, status as ReportFilter, Number(rawPage)));
+        return json(await listReports(database, status as ReportFilter, Number(rawPage)));
       } catch (error) { return failure(error); }
     },
 
     async update(request: Request): Promise<Response> {
       try {
-        const { database, user } = administrator(request);
+        const { database, user } = await administrator(request);
         requireOrigin(request);
         const body = await readBody(request);
         if (Object.keys(body).length !== 2 || !Number.isSafeInteger(body.id) || Number(body.id) < 1 || (body.status !== "open" && body.status !== "resolved")) {
           throw new ReportError(400, "Choose a report and an open or resolved status.");
         }
-        const report = setReportStatus(database, body.id as number, body.status, user.id);
+        const report = await setReportStatus(database, body.id as number, body.status, user.id);
         return report ? json({ report }) : json({ error: "Report not found." }, 404);
       } catch (error) { return failure(error); }
     },

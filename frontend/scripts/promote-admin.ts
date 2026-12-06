@@ -10,7 +10,7 @@ if (!email || process.argv.length !== 3) {
 } else {
   const store = getAuthStore();
   try {
-    if (!store.promoteAdmin(email)) {
+    if (!(await store.promoteAdmin(email))) {
       console.error("No account found. Create the account through /sign-up first.");
       process.exitCode = 1;
     } else {
