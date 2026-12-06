@@ -3253,5 +3253,245 @@
         43.01334097073363
       ]
     }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c60f95e7-dca1-4a51-bbc3-f32478e53c4e",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20028407046567,
+        43.01173395651128
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0c5fbaf4-12da-4729-9e34-160b7963241e",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19948816404423,
+        43.012218518973015
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-7205a793-19ba-4c82-9feb-d93190737f05",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19814426693168,
+        43.01275915124083
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e99477dc-811f-413d-809f-38a30520ba84",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19846473402477,
+        43.01294622859996
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3a143969-64ad-4e38-998c-54cd7ba4baf3",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20032215957016,
+        43.012806571137645
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4987a0ad-aff0-444b-8bd3-8dd0376ef4a9",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1987669026091,
+        43.01404983988775
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ed5abfae-ce32-4fb0-ac6d-e9fcf3cc5da4",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2008175281213,
+        43.01332980669275
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ad64d59f-0dd2-49c2-b95b-ac9f733d7bef",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20178913312434,
+        43.011847991278955
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-70c89194-3e3f-4077-8c92-d1bb9bf57fdb",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20173477834048,
+        43.011964830252396
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b611aa7d-2ff4-47d6-9c85-0bfc97a61e82",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20163755383686,
+        43.011989619323316
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-61712e02-9fd9-48b3-a469-e84333375e9d",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20073654503085,
+        43.012261301963775
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0868e09f-4a17-49f9-8120-65f60956342e",
+      "name": "Study Room A1013",
+      "category": "room",
+      "description": "https://fanshawec.libcal.com/spaces?lid=2360&gid=8260&c=0"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1983962,
+        43.0123793
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-36c64818-cf16-418d-b665-71bd4784bd47",
+      "name": "International Office",
+      "category": "service",
+      "description": "E2025\nMon - Fri: 8:30AM - 4:30PM"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19866344706246,
+        43.0131039924884
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-32365fa3-7834-4114-9a0b-fc3db873d7d4",
+      "name": "Computer Lab",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20076551341783,
+        43.01140848094176
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2c8d00d6-0519-42c9-b1fc-9961e9394b5b",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19836709923993,
+        43.013692242919575
+      ]
+    }
   }
 ]

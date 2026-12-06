@@ -798,5 +798,117 @@
         43.01309145490809
       ]
     }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3055642b-eed1-474a-b5d2-b85f08c999a0",
+      "name": "Taxi waiting",
+      "category": "taxi",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19927454759652,
+        43.01163473962427
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-59b438f8-fbc1-4c8e-bd11-4f9aaa022750",
+      "name": "Motorcycle Parking in Lot 5",
+      "category": "motorcycle",
+      "description": "General (Daily) Lot\nOpen to anyone; pay-per-entry via license plate (credit, debit, FANCard, Apple/Google Pay)\n$6.50 per entry"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20363699213448,
+        43.012674911398335
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0291b8fa-46a6-4c2c-8f04-160b6abffa62",
+      "name": "Motorcycle Parking in Lot 8",
+      "category": "motorcycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20020482373566,
+        43.015024040466585
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-85507286-6179-433b-aefe-3fb347ff0438",
+      "name": "Motorcycle Parking in Lot 10",
+      "category": "motorcycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19767712204772,
+        43.013651620129735
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-7773bf64-463c-4d93-a31c-e7f622ab9c51",
+      "name": "Library Learning Commons",
+      "category": "room",
+      "description": "Mon - Fri: 9am - 5pm\n1st Floor: \nhttps://fanshawec.libcal.com/spaces?lid=2360&gid=4728&c=0\n2nd Floor: \nhttps://fanshawec.libcal.com/spaces?lid=2360&gid=6928&c=0"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19979070864183,
+        43.01298401095616
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-36c64818-cf16-418d-b665-71bd4784bd47",
+      "name": "International Office",
+      "category": "service",
+      "description": "E2025\nMon - Fri: 8:30am - 4:30pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19866344706246,
+        43.0131039924884
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0868e09f-4a17-49f9-8120-65f60956342e",
+      "name": "Study Rooms",
+      "category": "room",
+      "description": "A1013: https://fanshawec.libcal.com/spaces?lid=2360&gid=8260&c=0\nA2020: https://fanshawec.libcal.com/spaces?lid=2360&gid=6976&c=0"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1983962,
+        43.0123793
+      ]
+    }
   }
 ]
