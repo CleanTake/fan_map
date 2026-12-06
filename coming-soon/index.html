@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FanMap is an interactive map for Fanshawe College's London campus. Coming soon.">
+  <meta name="theme-color" content="#faf6f7">
+  <title>FanMap | Coming soon</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #26191c;
+      background: #faf6f7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    main {
+      width: min(100%, 67rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+
+    .status {
+      margin: 0 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: #a90d27;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .status::before {
+      content: "";
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+      background: #c8102e;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.25rem, 9vw, 7.25rem);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      line-height: .95;
+    }
+
+    .description {
+      max-width: 32ch;
+      margin: 1.5rem 0 0;
+      color: #625359;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.6;
+    }
+
+    .map {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1.12;
+      min-width: 0;
+      border: 1px solid #ead9de;
+      border-radius: 1.5rem;
+      background: #f1e5e8;
+    }
+
+    .blocks {
+      position: absolute;
+      inset: -35%;
+      transform: rotate(-22deg);
+      background:
+        linear-gradient(105deg, transparent 32%, #fff9fb 32% 35%, transparent 35%),
+        linear-gradient(0deg, transparent 61%, #fff9fb 61% 64%, transparent 64%),
+        repeating-linear-gradient(90deg, transparent 0 4.6rem, #fcf6f8 4.6rem 5.2rem),
+        repeating-linear-gradient(0deg, #eadddf 0 3.65rem, #fcf6f8 3.65rem 4.25rem);
+    }
+
+    .route {
+      position: absolute;
+      top: 53%;
+      left: 21%;
+      width: 29%;
+      height: 19%;
+      border: .27rem dashed #b66c80;
+      border-block-start: 0;
+      border-inline-end: 0;
+      border-radius: 0 0 0 1.5rem;
+      transform: rotate(-22deg);
+    }
+
+    .pin {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(3.25rem, 9vw, 5.25rem);
+      aspect-ratio: 1;
+      border: .25rem solid #fff;
+      border-radius: 50% 50% 50% 16%;
+      transform: translateY(-12%) rotate(-45deg);
+      background: #c8102e;
+      box-shadow: -7px 8px 22px #5f142840;
+    }
+
+    .pin::after {
+      content: "";
+      width: 33%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    @media (max-width: 42rem) {
+      main { grid-template-columns: 1fr; max-width: 28rem; }
+      .map { aspect-ratio: 1.5; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <p class="status">Coming soon</p>
+      <h1>FanMap</h1>
+      <p class="description">Find your way around Fanshawe College’s London campus. Explore buildings, entrances, and campus services in one interactive map.</p>
+    </div>
+    <div class="map" aria-hidden="true">
+      <span class="blocks"></span>
+      <span class="route"></span>
+      <span class="pin"></span>
+    </div>
+  </main>
+</body>
+</html>
