@@ -276,43 +276,6 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         },
       });
       instance.addLayer({
-        id: "building-locations-layer",
-        type: "circle",
-        source: "locations",
-        filter: ["==", ["get", "category"], "building"],
-        paint: {
-          "circle-radius": 10,
-          "circle-color": "#526678",
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": 2,
-          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
-          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
-        },
-      });
-      instance.addLayer({
-        id: "building-location-labels-layer",
-        type: "symbol",
-        source: "locations",
-        filter: ["==", ["get", "category"], "building"],
-        layout: {
-          "text-field": [
-            "case",
-            ["==", ["slice", ["get", "name"], 0, 9], "Building "],
-            ["slice", ["get", "name"], 9],
-            ["get", "name"],
-          ],
-          "text-size": 10,
-          "text-anchor": "center",
-          "text-allow-overlap": true,
-        },
-        paint: {
-          "text-color": "#ffffff",
-          "text-halo-color": "#526678",
-          "text-halo-width": 1,
-          "text-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
-        },
-      });
-      instance.addLayer({
         id: "locations-layer",
         type: "symbol",
         source: "locations",
@@ -351,6 +314,43 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "line-color": "#c8102e",
           "line-width": 5,
           "line-opacity": 0.85,
+        },
+      });
+      instance.addLayer({
+        id: "building-locations-layer",
+        type: "circle",
+        source: "locations",
+        filter: ["==", ["get", "category"], "building"],
+        paint: {
+          "circle-radius": 10,
+          "circle-color": "#526678",
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 2,
+          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
+          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
+        },
+      });
+      instance.addLayer({
+        id: "building-location-labels-layer",
+        type: "symbol",
+        source: "locations",
+        filter: ["==", ["get", "category"], "building"],
+        layout: {
+          "text-field": [
+            "case",
+            ["==", ["slice", ["get", "name"], 0, 9], "Building "],
+            ["slice", ["get", "name"], 9],
+            ["get", "name"],
+          ],
+          "text-size": 10,
+          "text-anchor": "center",
+          "text-allow-overlap": true,
+        },
+        paint: {
+          "text-color": "#ffffff",
+          "text-halo-color": "#526678",
+          "text-halo-width": 1,
+          "text-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
         },
       });
       instance.on("click", "locations-layer", (event) => {
