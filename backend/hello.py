@@ -36,5 +36,3 @@ def shortest_path(
         path.append(previous[path[-1]])
     path.reverse()
     return {"path": path, "distance_meters": distances[goal_id]}
-
-

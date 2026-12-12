@@ -44,7 +44,7 @@ def build_graph(feature_collection: dict[str, Any]) -> dict[str, dict[str, float
     features = feature_collection.get("features")
     if not isinstance(features, list):
         raise ValueError("FeatureCollection must contain a features list")
-    
+
     points: dict[str, tuple[float, float]] = {}
     neighbors: dict[str, list[str]] = {}
     for feature in features:
@@ -67,7 +67,7 @@ def build_graph(feature_collection: dict[str, Any]) -> dict[str, dict[str, float
         points[node_id] = (lon, lat)
         neighbors[node_id] = _adjacent_ids(properties.get("adj_list"))
 
-    
+
     graph = {node_id: {} for node_id in points}
     for node_id, adjacent in neighbors.items():
         for neighbor_id in adjacent:
@@ -88,7 +88,7 @@ def shortest_path(
         raise ValueError(f"Unknown start node: {start_id}")
     if goal_id not in graph:
         raise ValueError(f"Unknown goal node: {goal_id}")
-    
+
 
     distances = {node_id: math.inf for node_id in graph }
     previous: dict[str, str] = {}
@@ -108,7 +108,7 @@ def shortest_path(
                 distances[neighbor_id] = candidate
                 previous[neighbor_id] = node_id
                 heapq.heappush(queue, (candidate, neighbor_id))
-    
+
     if math.isinf(distances[goal_id]):
         return None
 
@@ -117,7 +117,7 @@ def shortest_path(
     while path[-1] != start_id:
         path.append(previous[path[-1]])
     path.reverse()
-    return {"path": path, "distance_meters": distances[goal_id]}    
+    return {"path": path, "distance_meters": distances[goal_id]}
 
 
 # pause for now working on creating halways using polygons

@@ -26,6 +26,10 @@ const categories: { id: Category; label: string }[] = [
   { id: "entrance", label: "Entrances" },
   { id: "room", label: "Study rooms" },
   { id: "parking", label: "Parking" },
+  { id: "bicycle", label: "Bicycle parking" },
+  { id: "motorcycle", label: "Motorcycle parking" },
+  { id: "electric-vehicle", label: "Electric vehicle charging" },
+  { id: "taxi", label: "Taxi Waiting" },
   { id: "food", label: "Food" },
   { id: "retail", label: "Retail" },
   { id: "service", label: "Services" },
@@ -68,6 +72,7 @@ function createUserLocationMarker() {
 export default function FanMap({ user, initialFavoriteIds = [], initialLocationId }: { user: AuthUser | null; initialFavoriteIds?: string[]; initialLocationId?: string }) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const userMarker = useRef<mapboxgl.Marker | null>(null);
   const locationInterval = useRef<ReturnType<typeof setInterval> | null>(null);
   const locationRequestInFlight = useRef(false);
@@ -85,6 +90,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
   const [locationChoice, setLocationChoice] = useState("");
   const [mapReady, setMapReady] = useState(false);
   const [isTopView, setIsTopView] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState(initialFavoriteIds);
   const [favoritesOpen, setFavoritesOpen] = useState(false);
   const [favoritePendingId, setFavoritePendingId] = useState<string | null>(null);
@@ -330,27 +336,41 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           features: visiblePlacesRef.current.filter(isMappedPoint),
         },
       });
-      instance.addLayer({
-        id: "building-locations-layer",
-        type: "circle",
-        source: "locations",
-        slot: "top",
-        filter: ["==", ["get", "category"], "building"],
-        paint: {
-          "circle-radius": 10,
-          "circle-color": "#526678",
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": 2,
-          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
-          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
+      instance.addSource("entrances", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: visiblePlacesRef.current
+            .filter((place) => place.properties.category === "entrance")
+            .filter(isMappedPoint),
         },
+        cluster: true,
+        clusterRadius: 30,
+        clusterMaxZoom: 15,
+      });
+      instance.addSource("parking", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: visiblePlacesRef.current
+            .filter((place) => place.properties.category === "parking")
+            .filter(isMappedPoint),
+        },
+        cluster: true,
+        clusterRadius: 30,
+        clusterMaxZoom: 15,
       });
       instance.addLayer({
         id: "locations-layer",
         type: "symbol",
         source: "locations",
         slot: "top",
-        filter: ["!=", ["get", "category"], "building"],
+        filter: [
+          "all",
+          ["!=", ["get", "category"], "building"],
+          ["!=", ["get", "category"], "entrance"],
+          ["!=", ["get", "category"], "parking"],
+        ],
         layout: {
           "icon-image": [
             "match",
@@ -370,7 +390,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "icon-allow-overlap": true,
         },
         paint: {
-          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 14.8, 0, 16, 1],
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
         },
       });
       instance.addSource("route-line", {
@@ -388,6 +408,105 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         },
       });
       instance.addLayer({
+        id: "entrance-clusters",
+        type: "symbol",
+        source: "entrances",
+        slot: "top",
+        filter: ["has", "point_count"],
+        layout: {
+          "icon-image": "entrance-door",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
+        },
+      });
+      instance.addLayer({
+        id: "entrance-unclustered-layer",
+        type: "symbol",
+        source: "entrances",
+        slot: "top",
+        filter: ["!", ["has", "point_count"]],
+        layout: {
+          "icon-image": "entrance-door",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
+        },
+      });
+      instance.addLayer({
+        id: "parking-clusters",
+        type: "symbol",
+        source: "parking",
+        slot: "top",
+        filter: ["has", "point_count"],
+        layout: {
+          "icon-image": "parking",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
+        },
+      });
+      instance.addLayer({
+        id: "parking-unclustered-layer",
+        type: "symbol",
+        source: "parking",
+        slot: "top",
+        filter: ["!", ["has", "point_count"]],
+        layout: {
+          "icon-image": "parking",
+          "icon-size": 0.078,
+          "icon-allow-overlap": true,
+        },
+        paint: {
+          "icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.8, 0.1, 17, 1],
+        },
+      });
+      instance.addLayer({
+        id: "building-locations-layer",
+        type: "circle",
+        source: "locations",
+        slot: "top",
+        filter: ["==", ["get", "category"], "building"],
+        paint: {
+          "circle-radius": 10,
+          "circle-color": "#526678",
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 2,
+          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
+          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
+        },
+      });
+      instance.addLayer({
+        id: "building-location-labels-layer",
+        type: "symbol",
+        source: "locations",
+        slot: "top",
+        filter: ["==", ["get", "category"], "building"],
+        layout: {
+          "text-field": [
+            "case",
+            ["==", ["slice", ["get", "name"], 0, 9], "Building "],
+            ["slice", ["get", "name"], 9],
+            ["get", "name"],
+          ],
+          "text-size": 10,
+          "text-anchor": "center",
+          "text-allow-overlap": true,
+        },
+        paint: {
+          "text-color": "#ffffff",
+          "text-halo-color": "#526678",
+          "text-halo-width": 1,
+          "text-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
+        },
+      });
+      instance.addLayer({
         id: "fanshawe-corridors-fill",
         type: "fill",
         source: "fanshawe-corridors",
@@ -398,10 +517,82 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "fill-outline-color": "#ffffff",
         },
       });
-      // Keep both location pin layers above every campus pathway overlay.
-      instance.moveLayer("building-locations-layer");
-      instance.moveLayer("locations-layer");
+      // Keep the pins and building labels above both corridor polygon layers.
+      [
+        "route-line-layer",
+        "entrance-clusters",
+        "entrance-unclustered-layer",
+        "parking-clusters",
+        "parking-unclustered-layer",
+        "building-locations-layer",
+        "building-location-labels-layer",
+        "locations-layer",
+      ].forEach((layerId) => instance.moveLayer(layerId));
       instance.on("click", "locations-layer", (event) => {
+        const id = event.features?.[0]?.properties?.id;
+        const feature = placesRef.current.find((place) => place.properties.id === id);
+        if (feature && !deletedPlaceIdsRef.current.includes(feature.properties.id)) {
+          setSelectedLocation(feature);
+          setLocationChoice(feature.properties.name);
+        }
+      });
+      instance.on("click", "entrance-clusters", (event) => {
+        const cluster = event.features?.[0];
+        const clusterId = cluster?.properties?.cluster_id;
+        if (typeof clusterId !== "number" || cluster?.geometry.type !== "Point") return;
+        const source = instance.getSource("entrances") as
+          | mapboxgl.GeoJSONSource
+          | undefined;
+        if (!source) {
+          console.error("Could not find the entrance cluster source.");
+          return;
+        }
+        const center = cluster.geometry.coordinates as [number, number];
+        source.getClusterExpansionZoom(clusterId, (error, zoom) => {
+          if (error) {
+            console.error("Could not expand the entrance cluster:", error);
+            return;
+          }
+          if (typeof zoom !== "number") {
+            console.error("Could not determine the entrance cluster expansion zoom.");
+            return;
+          }
+          instance.easeTo({ center, zoom });
+        });
+      });
+      instance.on("click", "entrance-unclustered-layer", (event) => {
+        const id = event.features?.[0]?.properties?.id;
+        const feature = placesRef.current.find((place) => place.properties.id === id);
+        if (feature && !deletedPlaceIdsRef.current.includes(feature.properties.id)) {
+          setSelectedLocation(feature);
+          setLocationChoice(feature.properties.name);
+        }
+      });
+      instance.on("click", "parking-clusters", (event) => {
+        const cluster = event.features?.[0];
+        const clusterId = cluster?.properties?.cluster_id;
+        if (typeof clusterId !== "number" || cluster?.geometry.type !== "Point") return;
+        const source = instance.getSource("parking") as
+          | mapboxgl.GeoJSONSource
+          | undefined;
+        if (!source) {
+          console.error("Could not find the parking cluster source.");
+          return;
+        }
+        const center = cluster.geometry.coordinates as [number, number];
+        source.getClusterExpansionZoom(clusterId, (error, zoom) => {
+          if (error) {
+            console.error("Could not expand the parking cluster:", error);
+            return;
+          }
+          if (typeof zoom !== "number") {
+            console.error("Could not determine the parking cluster expansion zoom.");
+            return;
+          }
+          instance.easeTo({ center, zoom });
+        });
+      });
+      instance.on("click", "parking-unclustered-layer", (event) => {
         const id = event.features?.[0]?.properties?.id;
         const feature = placesRef.current.find((place) => place.properties.id === id);
         if (feature && !deletedPlaceIdsRef.current.includes(feature.properties.id)) {
@@ -423,15 +614,40 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       instance.on("mouseenter", "building-locations-layer", () => {
         instance.getCanvas().style.cursor = "pointer";
       });
+      instance.on("mouseenter", [
+        "entrance-clusters",
+        "entrance-unclustered-layer",
+        "parking-clusters",
+        "parking-unclustered-layer",
+      ], () => {
+        instance.getCanvas().style.cursor = "pointer";
+      });
       instance.on("mouseleave", "locations-layer", () => {
         instance.getCanvas().style.cursor = "";
       });
       instance.on("mouseleave", "building-locations-layer", () => {
         instance.getCanvas().style.cursor = "";
       });
+      instance.on("mouseleave", [
+        "entrance-clusters",
+        "entrance-unclustered-layer",
+        "parking-clusters",
+        "parking-unclustered-layer",
+      ], () => {
+        instance.getCanvas().style.cursor = "";
+      });
       instance.on("click", (event) => {
         if (!adminUnlockedRef.current) return;
-        if (instance.queryRenderedFeatures(event.point, { layers: ["locations-layer", "building-locations-layer"] }).length) return;
+        if (instance.queryRenderedFeatures(event.point, {
+          layers: [
+            "locations-layer",
+            "building-locations-layer",
+            "entrance-clusters",
+            "entrance-unclustered-layer",
+            "parking-clusters",
+            "parking-unclustered-layer",
+          ],
+        }).length) return;
         setSelectedLocation(null);
         setLocationChoice("");
         setEditingPlaceId(null);
@@ -477,6 +693,28 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         features: visiblePlaces.filter(isMappedPoint),
       });
     }
+    const entranceSource = map.current?.getSource("entrances") as
+      | mapboxgl.GeoJSONSource
+      | undefined;
+    if (entranceSource) {
+      entranceSource.setData({
+        type: "FeatureCollection",
+        features: visiblePlaces
+          .filter((place) => place.properties.category === "entrance")
+          .filter(isMappedPoint),
+      });
+    }
+    const parkingSource = map.current?.getSource("parking") as
+      | mapboxgl.GeoJSONSource
+      | undefined;
+    if (parkingSource) {
+      parkingSource.setData({
+        type: "FeatureCollection",
+        features: visiblePlaces
+          .filter((place) => place.properties.category === "parking")
+          .filter(isMappedPoint),
+      });
+    }
   }, [places, deletedPlaceIds, visiblePlaces]);
 
   useEffect(() => {
@@ -485,6 +723,8 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       instance.setFilter("locations-layer", [
         "all",
         ["!=", ["get", "category"], "building"],
+        ["!=", ["get", "category"], "entrance"],
+        ["!=", ["get", "category"], "parking"],
         ["in", ["get", "category"], ["literal", selectedCategories]],
       ]);
     }
@@ -692,8 +932,6 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       : null;
   const tokenMissing = !process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
-
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
         const target = event.target as HTMLElement;
@@ -712,7 +950,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
     return () => {
         document.removeEventListener("mousedown", handleClickOutside);
     };
-}, []);
+  }, [setIsFilterOpen, setFavoritesOpen]);
 
   
 
@@ -723,6 +961,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           <p className="eyebrow">FANSHAWE COLLEGE</p>
           <h1>FanMap</h1>
         </div>
+
         <div className="topbar-actions">
           <button
             className="location-button"
@@ -752,26 +991,28 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           </button>}
             {user ? <>
               {user.role === "admin" && <Link className="account-link" href="/admin/reports" prefetch={false}>Reports</Link>}
-              <span className="account-email" title={user.username ?? user.email}>{user.username ?? user.email}</span>
-              <Link className="account-link" href="/sign-out" prefetch={false}>Sign out</Link>
+              <Link className="account-link sign-out" href="/sign-out" prefetch={false}>Sign out</Link>
             </> : <>
               <Link className="account-link" href="/sign-in">Sign in</Link>
               <Link className="account-create" href="/sign-up">Create account</Link>
             </>}
+
           </nav>
+
         </div>
+
       </header>
       <section className="content-grid">
         <aside className="sidebar" aria-label="Location filters">
           <div className="fab-container">
             <div className="favorites-container">
                 <button
-                  className={`favorites-fab ${favoritesOpen ? "active" : ""}`}
+                  className={`favorites-fab${favoritesOpen ? " active" : ""}`}
                   onClick={() => setFavoritesOpen((current) => !current)}
-                  aria-label="Toggle favorites"
+                  aria-label="Toggle favorites list"
                   aria-expanded={favoritesOpen}
                 >
-                  <Star size={20} />
+                  <Star size={24} />
                 </button>
                 {favoritesOpen && (
                   <section className="favorites-section" aria-labelledby="favorites-heading">
@@ -790,43 +1031,45 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
                     </> : <p className="favorites-hint"><Link href="/sign-in">Sign in</Link> to save your favorite campus locations.</p>}
                   </section>
                 )}
-              </div>
-            <button
-                className="filter-fab"
-                type="button"
-                onClick={() => setIsFilterOpen(prev => !prev)}
-                aria-expanded={isFilterOpen}
-                aria-label="Toggle location filters"
-            >
-                <SlidersHorizontal size={20} />
-                <span className="filter-count">
-                    {selectedCategories.length}
-                </span>
-            </button>
-            {isFilterOpen && (
-                <div className="filter-popup">
-                    <fieldset>
-                        <legend>Location types</legend>
-                        <div className="category-filter-grid">
-                          {categories.map(({ id, label }) => (
-                            <label className={selectedCategories.includes(id) ? "filter active" : "filter"} key={id}>
-                              <input
-                                type="checkbox"
-                                checked={selectedCategories.includes(id)}
-                                onChange={() => toggleCategory(id)}
-                              />
-                              {id === "building" ? (
-                                <span className="filter-icon-placeholder" aria-hidden="true" />
-                              ) : (
-                                <NextImage className="filter-icon" src={categoryIconPath(id)} alt="" width={24} height={24} unoptimized />
-                              )}
-                              <span className="filter-label">{label}</span>
-                            </label>
-                          ))}
-                        </div>
-                    </fieldset>
-                </div>
-            )}
+            </div>
+            <div className="filter-container">
+              <button
+                  className="filter-fab"
+                  type="button"
+                  onClick={() => setIsFilterOpen(prev => !prev)}
+                  aria-expanded={isFilterOpen}
+                  aria-label="Toggle location filters"
+              >
+                  <SlidersHorizontal size={20} />
+                  <span className="filter-count">
+                      {selectedCategories.length}
+                  </span>
+              </button>
+              {isFilterOpen && (
+                  <div className="filter-popup">
+                      <fieldset>
+                          <legend>Location types</legend>
+                          <div className="category-filter-grid">
+                            {categories.map(({ id, label }) => (
+                              <label className={selectedCategories.includes(id) ? "filter active" : "filter"} key={id}>
+                                <input
+                                  type="checkbox"
+                                  checked={selectedCategories.includes(id)}
+                                  onChange={() => toggleCategory(id)}
+                                />
+                                {id === "building" ? (
+                                  <span className="filter-icon-placeholder" aria-hidden="true" />
+                                ) : (
+                                  <NextImage className="filter-icon" src={categoryIconPath(id)} alt="" width={24} height={24} unoptimized />
+                                )}
+                                <span className="filter-label">{label}</span>
+                              </label>
+                            ))}
+                          </div>
+                      </fieldset>
+                  </div>
+              )}
+            </div>
             <div className="location-search">
               <input
                 id="location-select"
@@ -1015,11 +1258,37 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
             ) : (
               <>Fanshawe College campus · 43.0135° N, 81.2008° W</>
             )}
+            <span className="map-dot" />
+            {selectedLocation && isMappedPoint(selectedLocation) ? (
+              <>
+                {selectedLocation.properties.name} ·{" "}
+                {Math.abs(selectedLocation.geometry.coordinates[1]).toFixed(4)}°{" "}
+                {selectedLocation.geometry.coordinates[1] >= 0 ? "N" : "S"},{" "}
+                {Math.abs(selectedLocation.geometry.coordinates[0]).toFixed(4)}°{" "}
+                {selectedLocation.geometry.coordinates[0] >= 0 ? "E" : "W"}
+              </>
+            ) : (
+              <>Fanshawe College campus · 43.0135° N, 81.2008° W</>
+            )}
           </div>
         </section>
-        <aside className="details-panel" aria-label="Location details" aria-live="polite">
-          {selectedLocation ? (
-            <>
+
+        <div className={`map-details-overlay ${selectedLocation ? "is-visible" : ""}`}>
+            <aside
+              className="details-panel"
+              aria-label="Location details"
+              aria-live="polite"
+            >
+              {selectedLocation ? (
+                <>
+                  <button
+                    className="details-close"
+                    onClick={() => setSelectedLocation(null)}
+                    aria-label="Close location details"
+                  >
+                    ×
+                  </button>
+
               <p className="eyebrow">{selectedLocation.properties.category}</p>
               <h2>{selectedLocation.properties.name}</h2>
               <p>{selectedLocation.properties.description}</p>
@@ -1090,13 +1359,14 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
                   ))}
                 </div>
               )}
-            </>
-          ) : (
-            <p className="sidebar-intro">
-              Click a location on the map or select one from the list to see more details.
-            </p>
-          )}
-        </aside>
+              </>
+            ) : (
+              <p className="sidebar-intro">
+                Click a location on the map or select one from the list to see more details.
+              </p>
+            )}
+          </aside>
+        </div>
       </section>
     </main>
   );
