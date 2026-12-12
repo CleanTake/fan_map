@@ -1,4 +1,4 @@
-import type { FeatureCollection, Point, Polygon } from "geojson";
+import type { Feature, FeatureCollection, Point, Polygon } from "geojson";
 
 type PathwayProperties = {
   Name?: unknown;
