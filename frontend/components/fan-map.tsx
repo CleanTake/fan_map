@@ -842,18 +842,19 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       : null;
   const tokenMissing = !process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
         const target = event.target as HTMLElement;
 
-        if (!target.closest(".filter-container")) {
+        if (!target.closest(".fab-container")) {
           setIsFilterOpen(false);
         }
 
         if (!target.closest(".favorites-container")) {
           setFavoritesOpen(false);
         }
-
     }
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -863,20 +864,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
     };
 }, []);
 
-  useEffect(() => {
-    if (!selectedLocation || !map.current) return;
-
-    const [lng, lat] = selectedLocation.geometry.coordinates;
-    const isMobile = window.innerWidth <= 768;
-
-    map.current.flyTo({
-      center: [lng, lat],
-      zoom: 17,
-      offset: isMobile ? [0, -100] : [0, 0],
-      duration: 800,
-      essential: true,
-    });
-  }, [selectedLocation]);
+  
 
   return (
     <main className="fanmap-shell">
@@ -887,119 +875,33 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         </div>
 
         <div className="topbar-actions">
-
-          {/* Desktop navigation */}
-          <div className="desktop-actions">
-            <button
-              className="location-button"
-              onClick={showMyLocation}
-              disabled={!mapReady || !!mapError || gpsStatus === "disabled"}
-            >{gpsStatus === "active"
-              ? "Location active"
-              : gpsStatus === "disabled"
-                ? "Location unavailable"
-                : "Show my location"}
-            </button>
-
-            <nav className="account-nav" aria-label="Account">
-              {user?.role === "admin" && <button
-              className={adminUnlocked ? "admin-button active" : "admin-button"}
-              type="button"
-              aria-pressed={adminUnlocked}
-              disabled={savingPlace || deletingPlace}
-              onClick={() => {
-                setAdminMode(!adminMode);
-                setPlaceEditorOpen(false);
-                setPlaceToDelete(null);
-                setAdminFeedback("");
-              }}
-            >
-              {adminUnlocked ? "Exit admin mode" : "Admin mode"}
-            </button>}
-
-            {user ? <>
-              {user.role === "admin" && <Link className="account-link" href="/admin/reports" prefetch={false}>Reports</Link>}
-              <span className="account-email" title={user.username ?? user.email}>{user.username ?? user.email}</span>
-              <Link className="account-link" href="/sign-out" prefetch={false}>Sign out</Link>
-            </> : <>
-              <Link className="account-link" href="/sign-in">Sign in</Link>
-              <Link className="account-create" href="/sign-up">Create account</Link>
-            </>}
-
-            </nav>
-          </div>
-
-          {/* Mobile menu button */}
           <button
-            className="mobile-menu-toggle"
-            type="button"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="location-button"
+            onClick={showMyLocation}
+            disabled={!mapReady || !!mapError || gpsStatus === "disabled"}
           >
-            {mobileMenuOpen ? "✕" : "☰"}
-          </button>
-
-          {/* Overlay */}
-          <div
-            className={`mobile-menu-overlay ${mobileMenuOpen ? "open" : ""}`}
-            onClick={() => setMobileMenuOpen(false)}
-          />
-
-          {/* Right sidebar */}
-          <aside
-            className={`mobile-sidebar ${mobileMenuOpen ? "open" : ""}`}
-            aria-label="Mobile navigation"
-            aria-hidden={!mobileMenuOpen}
-          >
-            <div className="mobile-sidebar-header">
-              <h2>Account</h2>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close menu"
-              >
-                ✕
-              </button>
-            </div>
-
-            <nav className="mobile-account-nav" aria-label="Mobile account">
-              {user ? <>
-                <span className="account-email" title={user.username ?? user.email}>{user.username ?? user.email}</span>
-              </> : <>
-              </>}
-              {user?.role === "admin" && <button
-                className={adminUnlocked ? "admin-button active" : "admin-button"}
-                type="button"
-                aria-pressed={adminUnlocked}
-                disabled={savingPlace || deletingPlace}
-                onClick={() => {
-                  setMobileMenuOpen(false)
-                  setAdminMode(!adminMode);
-                  setPlaceEditorOpen(false);
-                  setPlaceToDelete(null);
-                  setAdminFeedback("");
-                }}
-              >
-                {adminUnlocked ? "Exit admin mode" : "Admin"}
-              </button>}
-
-              <button
-              className="location-button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                showMyLocation();
-              }}
-              disabled={!mapReady || !!mapError || gpsStatus === "disabled"}
-            >
-              {gpsStatus === "active"
+            {gpsStatus === "active"
               ? "Location active"
               : gpsStatus === "disabled"
                 ? "Location unavailable"
                 : "Show my location"}
-            </button>
-
-              {user ? <>
+          </button>
+          <nav className="account-nav" aria-label="Account">
+            {user?.role === "admin" && <button
+            className={adminUnlocked ? "admin-button active" : "admin-button"}
+            type="button"
+            aria-pressed={adminUnlocked}
+            disabled={savingPlace || deletingPlace}
+            onClick={() => {
+              setAdminMode(!adminMode);
+              setPlaceEditorOpen(false);
+              setPlaceToDelete(null);
+              setAdminFeedback("");
+            }}
+          >
+            {adminUnlocked ? "Exit admin mode" : "Admin"}
+          </button>}
+            {user ? <>
               {user.role === "admin" && <Link className="account-link" href="/admin/reports" prefetch={false}>Reports</Link>}
               <Link className="account-link sign-out" href="/sign-out" prefetch={false}>Sign out</Link>
             </> : <>
@@ -1235,6 +1137,18 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
             </div>
           )}
           <div className="map-caption">
+            <span className="map-dot" />
+            {selectedLocation && isMappedPoint(selectedLocation) ? (
+              <>
+                {selectedLocation.properties.name} ·{" "}
+                {Math.abs(selectedLocation.geometry.coordinates[1]).toFixed(4)}°{" "}
+                {selectedLocation.geometry.coordinates[1] >= 0 ? "N" : "S"},{" "}
+                {Math.abs(selectedLocation.geometry.coordinates[0]).toFixed(4)}°{" "}
+                {selectedLocation.geometry.coordinates[0] >= 0 ? "E" : "W"}
+              </>
+            ) : (
+              <>Fanshawe College campus · 43.0135° N, 81.2008° W</>
+            )}
             <span className="map-dot" />
             {selectedLocation && isMappedPoint(selectedLocation) ? (
               <>
