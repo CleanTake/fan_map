@@ -842,8 +842,6 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       : null;
   const tokenMissing = !process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
-
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
         const target = event.target as HTMLElement;
@@ -862,7 +860,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
     return () => {
         document.removeEventListener("mousedown", handleClickOutside);
     };
-}, []);
+  }, [setIsFilterOpen, setFavoritesOpen]);
 
   
 
@@ -909,8 +907,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
               <Link className="account-create" href="/sign-up">Create account</Link>
             </>}
 
-            </nav>
-          </aside>
+          </nav>
 
         </div>
 
