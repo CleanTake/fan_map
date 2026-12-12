@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-11-29T18:05:06Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1585220396",
+      "properties": {
+        "@id": "way/1585220396",
+        "indoor": "corridor",
+        "name": "T1 Corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -81.2019097,
+              43.0112298
+            ],
+            [
+              -81.2017646,
+              43.0109669
+            ],
+            [
+              -81.2017064,
+              43.0109746
+            ],
+            [
+              -81.2017261,
+              43.0110084
+            ],
+            [
+              -81.2018627,
+              43.0112433
+            ],
+            [
+              -81.2019097,
+              43.0112298
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

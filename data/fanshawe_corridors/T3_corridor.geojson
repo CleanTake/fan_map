@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-11-29T18:08:06Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1585220398",
+      "properties": {
+        "@id": "way/1585220398",
+        "indoor": "corridor",
+        "name": "T3 Corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -81.2012965,
+              43.0111177
+            ],
+            [
+              -81.2012455,
+              43.0111307
+            ],
+            [
+              -81.2013026,
+              43.0112271
+            ],
+            [
+              -81.2013272,
+              43.0112686
+            ],
+            [
+              -81.2013687,
+              43.0112554
+            ],
+            [
+              -81.2012965,
+              43.0111177
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1585221047",
+      "properties": {
+        "@id": "way/1585221047",
+        "indoor": "corridor",
+        "name": "B10 Corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -81.1995336,
+              43.0117965
+            ],
+            [
+              -81.1996017,
+              43.0117732
+            ],
+            [
+              -81.1995773,
+              43.0117318
+            ],
+            [
+              -81.1995104,
+              43.0117528
+            ],
+            [
+              -81.1995336,
+              43.0117965
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

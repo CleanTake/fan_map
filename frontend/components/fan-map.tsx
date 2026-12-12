@@ -301,6 +301,10 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "fill-extrusion-opacity": 1,
         },
       });
+      instance.addSource("fanshawe-corridors", {
+        type: "geojson",
+        data: "/api/fanshawe-corridors",
+      });
       instance.addSource("pathway-corridors", {
         type: "geojson",
         data: "/api/pathways",
@@ -327,6 +331,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "building-locations-layer",
         type: "circle",
         source: "locations",
+        slot: "top",
         filter: ["==", ["get", "category"], "building"],
         paint: {
           "circle-radius": 10,
@@ -341,6 +346,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "locations-layer",
         type: "symbol",
         source: "locations",
+        slot: "top",
         filter: ["!=", ["get", "category"], "building"],
         layout: {
           "icon-image": [
@@ -378,6 +384,20 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "line-opacity": 0.85,
         },
       });
+      instance.addLayer({
+        id: "fanshawe-corridors-fill",
+        type: "fill",
+        source: "fanshawe-corridors",
+        slot: "top",
+        paint: {
+          "fill-color": "#ffffff",
+          "fill-opacity": 1,
+          "fill-outline-color": "#ffffff",
+        },
+      });
+      // Keep both location pin layers above every campus pathway overlay.
+      instance.moveLayer("building-locations-layer");
+      instance.moveLayer("locations-layer");
       instance.on("click", "locations-layer", (event) => {
         const id = event.features?.[0]?.properties?.id;
         const feature = placesRef.current.find((place) => place.properties.id === id);
@@ -843,6 +863,16 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           aria-label="Interactive Fanshawe campus map"
         >
           <div className="map" ref={mapContainer} />
+          <button
+            className="top-view-button"
+            type="button"
+            aria-label="Switch to top-down map view"
+            title="Top view"
+            disabled={!mapReady || !!mapError}
+            onClick={() => map.current?.easeTo({ pitch: 0, bearing: 0, duration: 700 })}
+          >
+            Top view
+          </button>
           {adminUnlocked && (
             <div className="admin-map-hint">Admin mode · select a location to edit, or click an empty spot to add</div>
           )}
