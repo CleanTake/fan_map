@@ -457,6 +457,3046 @@
   {
     "type": "Feature",
     "properties": {
+      "id": "place-cc927d5d-bb32-48ea-84de-25afc33518d8",
+      "name": "Bus Stop 1",
+      "category": "bus",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19916363563624,
+        43.01160257287083
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-13b2fd7b-617d-4393-a5c4-13f6e7a4b2f9",
+      "name": "Bus Stop 2",
+      "category": "bus",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19901659917817,
+        43.011648842298285
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-30e9c267-c773-4bde-947f-98db15957c2f",
+      "name": "Bus Stop 3",
+      "category": "bus",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19888338155691,
+        43.01168824345828
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0d2e1f3a-4238-405f-9527-1d7f493f231b",
+      "name": "Bus",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19770981900693,
+        43.01202903923871
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4a500019-2d50-484a-bc39-84e7ec3dbed4",
+      "name": "A Building Entrance",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19805900286147,
+        43.01198378443431
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-009c565a-4077-4f3f-a7bb-0278adb6bbda",
+      "name": "Entrance A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19815236757539,
+        43.01198966452398
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3055642b-eed1-474a-b5d2-b85f08c999a0",
+      "name": "Taxi waiting",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19927454759652,
+        43.01163473962427
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4d775983-73e7-43cd-a707-33d3f0c43080",
+      "name": "Parking Lot 1",
+      "category": "parking",
+      "description": "Assigned Permit Lot\n$95/mo, $334/term, $750/yr"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20280601050897,
+        43.01188480913626
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2495425f-0204-41d5-a2fd-00c0aae21dbf",
+      "name": "Parking Lot 2",
+      "category": "room",
+      "description": "Assigned Permit\n(primarily staff/faculty or special approval)\n$95/mo, $334/term, $750/yr"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20136566186524,
+        43.01202065493786
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b2cad4dc-1553-4241-9bcf-ad5b6f1d6c9c",
+      "name": "Parking Lot 3",
+      "category": "parking",
+      "description": "Assigned Permit \n(primarily staff/faculty or special approval) \n$95/mo, $334/term, $750/yr"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2020647396765,
+        43.012568395383624
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-71d4c342-708c-4a76-b9bb-ed6befcc8c11",
+      "name": "Parking Lot 4",
+      "category": "parking",
+      "description": "Assigned Permit \n(primarily staff/faculty or special approval) \n$95/mo, $334/term, $750/yr"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20255248665995,
+        43.01268897325252
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-59b438f8-fbc1-4c8e-bd11-4f9aaa022750",
+      "name": "Motorcycle Parking in Lot 5",
+      "category": "parking",
+      "description": "General (Daily) Lot\nOpen to anyone; pay-per-entry via license plate (credit, debit, FANCard, Apple/Google Pay)\n$6.50 per entry"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20363699213448,
+        43.012674911398335
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-437b38fa-c46d-49d2-9426-04669a8bd095",
+      "name": "Parking Lot 5",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20458117897977,
+        43.01278687558295
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-8712639c-1e87-41fe-8b05-efc0b89fd9a4",
+      "name": "Parking Lot 6",
+      "category": "parking",
+      "description": "Reserved Permit \nOut-of-town students only (must live outside London / LTC service area; requires lottery/application via the Fanshawe Parking Portal)\n$60/mo, $200/term, or $400 (2 terms)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20336111968638,
+        43.01314354050598
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ae1ac5b9-349b-471b-9cf3-aed5501c63d6",
+      "name": "Parking Lot 7",
+      "category": "parking",
+      "description": "Assigned Permit"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20351655446272,
+        43.01402024478742
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0291b8fa-46a6-4c2c-8f04-160b6abffa62",
+      "name": "Motorcycle Parking in Lot 8",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20020482373566,
+        43.015024040466585
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-9a909cb4-1391-4e10-a91c-3c0aa03258b2",
+      "name": "Parking Lot 9",
+      "category": "parking",
+      "description": "Assigned Permit (primarily staff/faculty or special approval) $95/mo, $334/term, $750/yr"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19792377450422,
+        43.0148462338509
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-497e44cb-df8b-458d-82e9-1ebe3c3d6d7c",
+      "name": "Parking Lot 10",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19691205687566,
+        43.01326161489524
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-92532dba-a2bc-403c-a1ca-441c6a025e23",
+      "name": "Parking Lot 11",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19767855688256,
+        43.01264806572607
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-76d71088-ae77-4b08-a13e-a6499dac9b04",
+      "name": "Entrance to Building T",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20186361116437,
+        43.01123272269939
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-057f3c10-5166-405c-90f1-f5e1e53a4707",
+      "name": "Entrance to Building T",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20187581601998,
+        43.01123584581694
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-fd356575-5731-4e6e-9849-169125182f87",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20199162466604,
+        43.01137351678818
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d96a30f1-7138-44f2-913b-a100d5de3dd2",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20215157871002,
+        43.0116781387552
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-160a16f1-3a05-49f2-a9e5-f2f7aede92d6",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20166060293988,
+        43.01183458224335
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2a5f9b1d-c8ef-4d77-a1d4-d6a4a7308b46",
+      "name": "Entrance to Building C",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20210367787628,
+        43.011864762178504
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a3e88b6d-3953-4550-9767-40cbfa0ca16d",
+      "name": "Entrance to Building T",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20146388908913,
+        43.010946613519934
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-88e53488-7d6d-41f6-a588-604b4000e6b1",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20068358986553,
+        43.01211310533347
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-67f8118f-4f3d-4732-b097-c546091e1f84",
+      "name": "Entrance to Buildings C and D",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20078135924474,
+        43.012492538961084
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ab51aff7-3407-4793-a1ee-d17f70a9b8b9",
+      "name": "Entrance to Building D",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2004047161449,
+        43.01244942098484
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-9cb71fd7-02fa-4512-b18c-5306f7b0b0e6",
+      "name": "Entrance to Building C",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2014482600884,
+        43.01236827108079
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-72d317a9-ade6-473e-afae-bae5a5761608",
+      "name": "Entrance to Building C",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20245529951677,
+        43.012244952243975
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-46607cfe-275a-4bc4-99c7-b1ee1a20db57",
+      "name": "Entrance to Building C",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20227751197058,
+        43.01229659115393
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-764c32fc-a6e8-4f52-b87f-e8f9b24edad1",
+      "name": "Entrance to Building D",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20092156450175,
+        43.01275673888671
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c458d164-3d46-4878-ac70-0a521710e6a1",
+      "name": "Entrance to Building J",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2008641454122,
+        43.01294949202307
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b13246b8-764b-49c2-88c1-151dafbe184d",
+      "name": "Entrance to Building D",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20040995289801,
+        43.012711371628995
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3bf97953-1839-4787-ad19-c38716d2d8a3",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20052731335709,
+        43.01127975602233
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d4ee698a-d4a0-426b-972f-278bc4d0ca7d",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1994431058746,
+        43.01161938996043
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b737e43d-ef04-4c4d-9b9a-a014bf6b9653",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19951181723043,
+        43.01175179480052
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d6bf8540-89f4-4a42-8ece-e28c76489acf",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19799926650744,
+        43.01248423003801
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a0e44931-d999-4a38-a204-bdd4f2023739",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19789264577678,
+        43.01216866563061
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-914fd20e-16ab-44ea-ad41-4f143d007ba7",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19901188512058,
+        43.01219930412992
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-03e2dbf9-13bd-4b38-984a-2107cc469940",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19880530027174,
+        43.01222458389867
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-aca237aa-78cf-45e3-8d2a-d213e24c5f85",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19906963996803,
+        43.01199103424662
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b17e79cd-978a-40c8-82ae-b9d95eb18161",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19922678813688,
+        43.01195665971511
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d4508fab-7c01-48bf-b8dc-9d42d7cf1a4a",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2000050319033,
+        43.011702513330306
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a0f33200-918e-4ee6-ab1c-b2f195d2769c",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19994763541591,
+        43.01195635940397
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-9a0d13db-a90b-42d0-a5c5-d0a02c69aa3a",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19985098649235,
+        43.01198782706592
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-6e5174ab-1ac3-4d4d-ba08-a0604739a18e",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19978599902257,
+        43.01218522888371
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-acb5c553-37dc-41aa-a72e-18eca55163e2",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1999331133516,
+        43.01223509194901
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d6f20a63-8fcb-499a-8766-dfe91d00e167",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20020605243197,
+        43.01241956802244
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a13d3396-1fe4-4ff6-b1d7-18fa8e0f7be5",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19982233841719,
+        43.01253386028591
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-58992d92-7d25-4529-9107-0ee36b3d0aef",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19967265093487,
+        43.01242889846867
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2622f9dc-76d2-4680-b665-d932e46b6048",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19946111150783,
+        43.01241740419354
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a36990e3-4bee-4d0f-9319-2e7e5a88beb9",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19931939621573,
+        43.01276568667589
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-037064f7-4db6-49ae-ba3a-19d4f8e343df",
+      "name": "Entrance to Building A",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19880440459123,
+        43.012425928403275
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-8c4570bb-e44b-4f42-9224-792a51a1d45e",
+      "name": "Entrance to Building D",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19882317099008,
+        43.01277980063992
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a3824aa6-6429-42f3-9aac-f56b6e8dd1cb",
+      "name": "Entrance to Building E",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19883099530487,
+        43.01289682691262
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e3b0e30c-5f6f-4448-9880-689036d9815a",
+      "name": "Entrance to Building F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19930215061622,
+        43.013081907538805
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d5f29955-ac53-4123-96be-6b0f90b228ef",
+      "name": "Entrance to Building F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19945045118509,
+        43.01342811851444
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-869a829f-6f8a-4f59-8cea-783f4316170e",
+      "name": "Entrance to Building SUB",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20046819366014,
+        43.013085049188334
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-70ad09e2-8cf1-4bcf-81b4-fa19508e16ae",
+      "name": "Entrance to Building SUB",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20057706571282,
+        43.01305517214459
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ea7fb386-8568-4404-acd8-fb3e8dc62610",
+      "name": "Entrance to Building F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20000265674715,
+        43.01317794396405
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2b6eb562-7c4e-4f2f-8bf3-b6eb59cb2bc1",
+      "name": "Entrance to Building F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1999848605709,
+        43.013148078169536
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-bd91b85b-f34d-4e70-955b-52ceb06b0162",
+      "name": "Entrance to Building L",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20007552593843,
+        43.013177630864504
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-bc649bc2-0ec8-444e-bc10-7e43c44e2128",
+      "name": "Entrance to Building L",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20038188258947,
+        43.01335516219427
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-f26a57a9-af05-479f-b7e6-1be606d847f5",
+      "name": "Entrance to Building L",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20005093354195,
+        43.013448499465625
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a85fec9c-4e88-4eef-b523-503e77240dc1",
+      "name": "Entrance to Building F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20003100852921,
+        43.013521423211046
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c8f2e486-c4cb-48db-a876-945a5b263a7c",
+      "name": "Entrance to Building H",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19961775084793,
+        43.01366236332953
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ac368ea9-069f-450b-b0ea-054e40f81675",
+      "name": "Entrance to Building H",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19896225396626,
+        43.01385491085813
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-7ad7ac92-e596-4e81-bcb4-013570c57f77",
+      "name": "Entrance to Building H",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19968204859886,
+        43.013749172339374
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-23f64c25-5ed4-41a3-bd00-478361a2a5ec",
+      "name": "Entrance to Building F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19974271512294,
+        43.01376596805687
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e2ab68ba-ecc9-4d90-b22c-2ac36eda4e81",
+      "name": "Entrance to Corridor connecting Building G and F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20018992592888,
+        43.01364502269979
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-48f14a8d-b93d-4549-9403-5550e26cc6ba",
+      "name": "Entrance to Corridor connecting Building G and F",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20017673475272,
+        43.01366683032356
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-51bb1439-fbad-410f-85c2-d04c5c816901",
+      "name": "Entrance to Building J",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20088580049102,
+        43.01323846879819
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-32029bef-4f5f-4160-a879-0c29e20ad3a9",
+      "name": "Entrance to Building G",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20084424520151,
+        43.01358618222304
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c7ba7ff1-471c-4a90-a381-aeb9130054a0",
+      "name": "Entrance to Building J",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20098091523744,
+        43.013320713690575
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-aee58bfd-2b4b-42cf-a989-0a611c2fbc0b",
+      "name": "Entrance to Building J",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20159846216026,
+        43.01310487068986
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ba8fa7d6-a399-4b4d-875c-d91fd5912116",
+      "name": "Entrance to Building SC",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20193669741732,
+        43.014081216865065
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-842d04ec-49f0-4cf2-bb02-6b0d0cadbee6",
+      "name": "Entrance to Building SC",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20161567658059,
+        43.01417770667504
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c11b8f69-9241-44e5-894d-8d1d4bd57159",
+      "name": "Entrance to Building J",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20178261149208,
+        43.01349100548035
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4e438f9d-b7d6-4ea8-8fd5-9b2fd9c4d7fd",
+      "name": "Entrance to Building J",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20181876861201,
+        43.0135611153824
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-83d787a4-0d2b-4e56-bd0b-6cd28601e89f",
+      "name": "Entrance to Building SC",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20191648944473,
+        43.01373809239945
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-640c80c5-f01a-476a-a104-d1af6c19421f",
+      "name": "Entrance to Building SC",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2013015168248,
+        43.01391407678213
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0d07a333-16a5-4b5f-9f94-52158cc7c7b5",
+      "name": "Entrance to Building R2",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20224055678852,
+        43.013618496571695
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b35857b5-a7f7-4823-925a-2168a8a07e26",
+      "name": "Entrance to Building R1",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2006253819373,
+        43.013846883391125
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c80576b6-79cb-4636-beff-b904ddf8ccfb",
+      "name": "Entrance to Building R1",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20099009945858,
+        43.01397572640727
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-cb1c8368-b82b-4575-807e-70e5f6e89bd3",
+      "name": "Entrance to Building R1",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20073270768683,
+        43.0140399413734
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-000b6051-a2cc-4a9b-8abd-cde3be3b10d9",
+      "name": "Entrance to Building R1",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20056145438772,
+        43.014114564825576
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d6378796-8ba9-4ac5-9809-57ebd1351190",
+      "name": "Entrance to Building R1",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20104182525009,
+        43.01436247550899
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e68d1ecb-1e0a-4ff4-b910-07bad140b46a",
+      "name": "Entrance to Building R1",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20033826296756,
+        43.01456686154202
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4d7241ff-033a-4dad-9dd0-b0842d474847",
+      "name": "Entrance to Building K",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20004977600595,
+        43.01440753228658
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3b34b57f-4303-416d-bd6b-54cd8bccda7c",
+      "name": "Entrance to Building K",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19982654875716,
+        43.014547698698806
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-8eae0fb2-5eaa-4994-96cc-453be1f1b0bf",
+      "name": "Entrance to Building K",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19972780873277,
+        43.01437114833706
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-484140d0-812c-42b5-aea2-39b415e58124",
+      "name": "Entrance to Building K",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19952298652329,
+        43.01456019335396
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4e856c1f-17d2-4235-96ff-c4497047c287",
+      "name": "Entrance to Building H",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1992095006195,
+        43.014066757604326
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-9c78b9fd-fd98-4f98-812a-5bb801db0670",
+      "name": "Entrance to Building H",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19931107776334,
+        43.013940725944906
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-14d34d9f-7302-4074-ab55-8d8ca0c2dde9",
+      "name": "Entrance to Building H",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19922360151122,
+        43.01436097918415
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-f7006567-1f71-4242-aaef-83faaa67138f",
+      "name": "Entrance to Corridor connecting Building H and M",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19874950399036,
+        43.01397375653343
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ab7354a0-0f40-4069-8574-2e08075d04c4",
+      "name": "Entrance to Corridor connecting Building H and M",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19876118109325,
+        43.01400724083459
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d5124e6d-d07e-4d32-baba-b9b63bd2ed4d",
+      "name": "Entrance to Building",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19864686891137,
+        43.01406354577145
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-344336f5-2368-4105-97e0-f2b1879d0918",
+      "name": "Entrance to Building M",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19850226306893,
+        43.01396805307439
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-8ed183cf-cb0e-4fb6-b84c-c9d2965b7fad",
+      "name": "Entrance to Building M",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19831176254426,
+        43.014367140821804
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4d7187d5-a548-417b-86bd-0f91c57347c8",
+      "name": "Entrance to Building M",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19892216284897,
+        43.014616651861644
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-aabe7938-be21-4b91-8a61-128ce782251c",
+      "name": "Entrance to Building E",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1984078676648,
+        43.013069804184255
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-d9e4bb38-dc71-4d29-9f70-6b3bc2c4e338",
+      "name": "Entrance to Building E",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19898923646063,
+        43.0130819065796
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-7b5b723e-d6ad-4884-8257-1f65585be5b0",
+      "name": "Entrance to Building E",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19868785988096,
+        43.01316826077016
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-af0f123f-235b-42dd-aacd-ebed3de7f695",
+      "name": "Entrance to Building B",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2013185136775,
+        43.01145941380841
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-1bb1477b-b138-4505-8637-89165127bff3",
+      "name": "Entrance to Building R2",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.203275510563,
+        43.01372343690625
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b2aafe64-8c97-44fc-9a0d-39c5c1279627",
+      "name": "Entrance to Building R2",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20257550264655,
+        43.01392557483328
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-def4d919-1773-4e85-9c4f-c7dc27085083",
+      "name": "Entrance to Building R2",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20239359412552,
+        43.013353847261016
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-86d43c49-a7cc-4ede-ac6a-b49b47c30635",
+      "name": "Entrance to Building R2",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2023643494603,
+        43.013384516559285
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2e242c14-83d5-4052-b607-85b5a8fcfb06",
+      "name": "Entrance to Corridor connecting Building G and R1",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20054978891899,
+        43.01383468814001
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-77bcc068-ca0b-441d-975e-30c6f9b6c609",
+      "name": "Entrance to Corridor connecting Building G and R1",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20051752682184,
+        43.01384660036271
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c3169524-fa27-4f63-84cb-651e0468061f",
+      "name": "Entrance to Building R3",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20149161586899,
+        43.0149664869291
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e6f5f4cf-7430-4ffb-8144-7675862c16bd",
+      "name": "Entrance to Building R3",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20119523955283,
+        43.01468100701234
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-36c330f6-3ecf-4fbd-9ae8-2ac340f9447f",
+      "name": "Entrance to Building R3",
+      "category": "entrance",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20049880698015,
+        43.01488053693839
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-aba1f23c-a0a6-4ea2-86ed-62162fc2fcc1",
+      "name": "Parking Lot 8",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20062989911054,
+        43.0153127499581
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b513b386-d0e7-4020-9ae9-e2423eaea77c",
+      "name": "Parking P10",
+      "category": "room",
+      "description": "Metered Parking\n$3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20242017459829,
+        43.0112258929511
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2cff4312-5491-488c-ac9b-2f1d31d85ea0",
+      "name": "Parking P10",
+      "category": "parking",
+      "description": "Metered Parking \n$3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20245898459474,
+        43.01107765544023
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-5f85576f-4bdb-4f2a-ae1f-a50c9deee02e",
+      "name": "Parking P10",
+      "category": "parking",
+      "description": "Metered Parking \n$3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20271372666394,
+        43.011691378752516
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a22804d8-c71f-47dc-a970-1d2450773088",
+      "name": "Parking P9",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20287312885405,
+        43.012391917522365
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-36226d13-a440-4c13-9f51-19b4319f889e",
+      "name": "Parking Lot 4",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20296649563704,
+        43.01255629063212
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ab179032-1b8e-400a-8c7e-14c8b3c4dd84",
+      "name": "Parking P14",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20220712853964,
+        43.01276951267366
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b66a4022-5bdc-4ec4-a7ba-c51c352aa28b",
+      "name": "Parking P7",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2027613925741,
+        43.014284858953374
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-5a82de10-41c7-44e8-97e3-c3a4e152f623",
+      "name": "Parking P8",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20206529579796,
+        43.01389691659648
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c280a40d-d2d7-4fe0-915b-9f9074519ecf",
+      "name": "Parking P8",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20225218489196,
+        43.01383409697064
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-49305db7-be0b-4559-90b7-8ebd51115d10",
+      "name": "Parking P6",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20131877919411,
+        43.01411123839421
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-449a4f55-f0b2-4285-8fef-28112ba6b73a",
+      "name": "Parking P6",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2011984340771,
+        43.0142080516394
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ad23037c-102c-409d-b57d-560b743db12f",
+      "name": "Parking P13",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.201639469048,
+        43.01465516097298
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-898bb68f-57c9-4aa2-bb60-0808aa2d53fa",
+      "name": "Parking P5",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20006728972945,
+        43.01459707624369
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-6f544e4f-3460-4be4-a464-8d79d71bd118",
+      "name": "Parking P5",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1996954626817,
+        43.014693262964926
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-54087c0f-ff09-4acc-beec-e9cc6a3a6208",
+      "name": "Parking P4",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19871261159416,
+        43.01483215181034
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-783b4031-ad89-44ff-a264-0b18f8174d9f",
+      "name": "Parking P3",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19777056078676,
+        43.01439585167424
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-85507286-6179-433b-aefe-3fb347ff0438",
+      "name": "Motorcycle Parking in Lot 10",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19767712204772,
+        43.013651620129735
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-07bc4257-0407-4bd6-b90f-2e3d4068c9b8",
+      "name": "Parking P2",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19796705258663,
+        43.01320513376402
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-6f1da630-9fe8-44d4-9480-04a801e9d9f0",
+      "name": "Parking P12",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19683207662278,
+        43.01251477247166
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-deac437c-249d-4936-8782-839ef2bbc75b",
+      "name": "Parking Lot 11",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19762837306601,
+        43.01257249104137
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-bcc92460-ebcb-4495-9068-41eae689bec4",
+      "name": "Parking P10",
+      "category": "parking",
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20054199720252,
+        43.01220469233971
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2a216a5f-626c-4cdf-ac79-683ea474fc4f",
+      "name": "Parking P1",
+      "category": "parking",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19877819393493,
+        43.01338018408896
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-88bd116f-946c-48f3-b203-4d8dc4537f57",
+      "name": "Building C",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20173610833973,
+        43.01214987303601
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-60f67074-70b7-48e8-8058-c25f1ea13848",
+      "name": "Building T",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20150930550977,
+        43.011143593785135
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-f9980377-94ac-4003-bbe1-199912fb8fc4",
+      "name": "Building B",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20092251560749,
+        43.011699396931334
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3237acf6-3497-4a25-a49a-668c64f0ddf3",
+      "name": "Building A",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1983755912378,
+        43.012343984997045
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-78987c44-9ff8-4864-a57a-7458f895efbe",
+      "name": "Building D",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19961980486275,
+        43.01262439982327
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-1915a323-e60a-4e5d-a7dd-294919e0a26c",
+      "name": "Building E",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19878236669929,
+        43.01303618419098
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-513cc8bb-a1f4-46eb-bef1-de719869054a",
+      "name": "Building F",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19973064601986,
+        43.01335208405601
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c06ab91e-84b5-4fe2-8600-bd344e4ea85e",
+      "name": "Building L",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20016409874714,
+        43.01328985991327
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e62f165b-7009-4d16-bfd5-387ffd315589",
+      "name": "Building SUB",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20060116504669,
+        43.013175124365176
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-be1b17e0-db64-4bfa-b90e-f81dc75dc0ac",
+      "name": "Building SC",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20169030711969,
+        43.01398760884277
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-5540f304-9547-40de-a706-df4dc392ea0b",
+      "name": "Building R2",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20245735349975,
+        43.013716165656746
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-9a033e4c-ee53-42c1-8323-dd5f6aa3dabb",
+      "name": "Building R3",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20121668859066,
+        43.014821364244085
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-86c5e0f1-b92e-4137-8cb3-b6582b314b7b",
+      "name": "Building R1",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2003656361921,
+        43.014018692835066
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0208c44d-b181-4fec-8214-12e1c04c8de9",
+      "name": "Building G",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20059948449706,
+        43.013693244389884
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-cceaf25e-b10a-4b91-9187-6ace60fb9660",
+      "name": "Building K",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19977123252839,
+        43.014459930171796
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-777a5942-c4c4-4dc8-ad48-030f209e2b43",
+      "name": "Building H",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19914138722167,
+        43.01394880776357
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-f5139bd5-4f79-4e60-a1d5-b0a3bed8367b",
+      "name": "Building M",
+      "category": "building",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19856397728812,
+        43.01436244165856
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-7cfa2671-02ff-4ef9-8960-710d32acf06a",
+      "name": "Test Pin",
+      "category": "service",
+      "description": "lorem ipsum dolor sit amet consectetur adipiscing elit odio commodo autem blanditiis irure fuga ut tempor et dolore id maxime dolor est molestias dolores vero est irure dolorum et voluptas expedita do nobis accusamus labore nulla qui magna accusamus at harum praesentium omnis cupidatat non et qui anim velit id"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19978380514142,
+        43.01305039836194
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-a80b6272-95e8-4f72-9cb3-75907babeeca",
+      "name": "Campus Store",
+      "category": "retail",
+      "description": "F1002"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19977562764107,
+        43.01318936278432
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2f33f372-7b3c-402f-9a39-9c4c0fb634ad",
+      "name": "B Cafe",
+      "category": "food",
+      "description": "bento SUSHI\nChef Inspired\nGreeens and Grains\nKettles\nOn the Go\nParamount\nSmoke's Poutinerie\nTim Horton's"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20091268667879,
+        43.011648364657106
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c60c0e93-2dba-4e2e-851f-f379fc1ad099",
+      "name": "Booster Juice",
+      "category": "food",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2008807949091,
+        43.01309661102772
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3668dba4-0674-4740-aa29-1c2ff0e04d95",
+      "name": "Harvey's",
+      "category": "food",
+      "description": "Mon - Thurs: 11am - 4pm\nFri: 11am - 3pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19999125068313,
+        43.01206935886146
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c3480f9d-bb63-4220-a8d0-3a8fc5a47388",
+      "name": "Tim Hortons",
+      "category": "room",
+      "description": "Mon - Fri: 8:30am - 2:30pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.200093174618,
+        43.012298825627646
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-57b7eeca-9f16-4255-8561-afa3a865053a",
+      "name": "Pizza Pizza",
+      "category": "food",
+      "description": "Mon - Fri: 11am - 3pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19941149104854,
+        43.012537593406066
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3513f714-96b6-4d15-9d0f-341cb304b772",
+      "name": "Booster Juice",
+      "category": "food",
+      "description": "Mon - Fri: 10am - 4pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20089671005853,
+        43.013122882958726
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-cacd656d-7105-4dc6-ae33-b042b6fdff8c",
+      "name": "Fanshawe College Wellness & Fitness Centre (J1003)",
+      "category": "service",
+      "description": "Mon - Fri: 7am - 10pm\nSat - Sun: 11am - 7pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2011063851338,
+        43.012971887415965
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-dac7dfa6-5347-4912-b8f3-c7b01df627c6",
+      "name": "The Out Back Shack",
+      "category": "food",
+      "description": "SUB1027\nMon - Fri: 11am - 7pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20056042827696,
+        43.013240073583496
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0c440133-3d3e-4f8a-895a-a163f8aafa21",
+      "name": "Oasis",
+      "category": "food",
+      "description": "Mon - Fri: 8am - 8pm\nSat - Sun: 10am - 6pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20182213314067,
+        43.013965953263636
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-5d705a93-a907-4867-93b1-e48de8ec3f76",
+      "name": "IT Service Desk",
+      "category": "service",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19898579814301,
+        43.01294319538468
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4bf19f41-4f99-4c5a-8007-56beea401133",
+      "name": "Office of the Registrar",
+      "category": "service",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19870868970817,
+        43.01309145490809
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-be79427c-49e8-497e-b1df-0be4fa9015c9",
+      "name": "The Nest Convenience Store",
+      "category": "retail",
+      "description": "Mon- Thurs: 7:30am - 6:30pm\nFri: 7:30am - 5pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1999117458735,
+        43.013326198424565
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-8e43034e-22a3-400d-8e25-6bf17c976102",
+      "name": "Harvey's",
+      "category": "food",
+      "description": "43.01219334853723, -81.20000947812447"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20000947812447,
+        43.01219334853723
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-818f7387-382e-4c27-bc05-18856d1060a0",
+      "name": "Mend Student Massage Therapy Clinic",
+      "category": "service",
+      "description": "A1001\nMon - Fri: 9am - 9pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19833007348517,
+        43.01201986260459
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-171fd605-f858-4567-8ba9-bfbe19eb083c",
+      "name": "Tim Hortons Express",
+      "category": "food",
+      "description": "Mon - Fri: 7:30am - 4pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19945351273593,
+        43.01287944413251
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-7773bf64-463c-4d93-a31c-e7f622ab9c51",
+      "name": "Library Learning Commons",
+      "category": "room",
+      "description": "F1066\nMon - Fri: 9am - 5pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19979070864183,
+        43.01298401095616
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e432d9de-bc36-4cf7-b650-f0ba6ca6421b",
+      "name": "DC Hair Group",
+      "category": "service",
+      "description": "L1002\nMon - Thurs: 10am - 2:30pm\nFri: 10am - 8pm"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19998360759537,
+        43.01334097073363
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-c60f95e7-dca1-4a51-bbc3-f32478e53c4e",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20028407046567,
+        43.01173395651128
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0c5fbaf4-12da-4729-9e34-160b7963241e",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19948816404423,
+        43.012218518973015
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-7205a793-19ba-4c82-9feb-d93190737f05",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19814426693168,
+        43.01275915124083
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-e99477dc-811f-413d-809f-38a30520ba84",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19846473402477,
+        43.01294622859996
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-3a143969-64ad-4e38-998c-54cd7ba4baf3",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20032215957016,
+        43.012806571137645
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-4987a0ad-aff0-444b-8bd3-8dd0376ef4a9",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1987669026091,
+        43.01404983988775
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ed5abfae-ce32-4fb0-ac6d-e9fcf3cc5da4",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.2008175281213,
+        43.01332980669275
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-ad64d59f-0dd2-49c2-b95b-ac9f733d7bef",
+      "name": "Bicycle Parking",
+      "category": "bicycle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20178913312434,
+        43.011847991278955
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-70c89194-3e3f-4077-8c92-d1bb9bf57fdb",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20173477834048,
+        43.011964830252396
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-b611aa7d-2ff4-47d6-9c85-0bfc97a61e82",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20163755383686,
+        43.011989619323316
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-61712e02-9fd9-48b3-a469-e84333375e9d",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20073654503085,
+        43.012261301963775
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-0868e09f-4a17-49f9-8120-65f60956342e",
+      "name": "Study Room A1013",
+      "category": "room",
+      "description": "https://fanshawec.libcal.com/spaces?lid=2360&gid=8260&c=0"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.1983962,
+        43.0123793
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-36c64818-cf16-418d-b665-71bd4784bd47",
+      "name": "International Office",
+      "category": "service",
+      "description": "E2025\nMon - Fri: 8:30AM - 4:30PM"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19866344706246,
+        43.0131039924884
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-32365fa3-7834-4114-9a0b-fc3db873d7d4",
+      "name": "Computer Lab",
+      "category": "room",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20076551341783,
+        43.01140848094176
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "place-2c8d00d6-0519-42c9-b1fc-9961e9394b5b",
+      "name": "Electric Vehicle Charging Station",
+      "category": "electric-vehicle",
+      "description": ""
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19836709923993,
+        43.013692242919575
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
       "id": "place-c8a1fe14-8f61-4134-93ac-ba8e78b905e7",
       "name": "Mend",
       "category": "room",

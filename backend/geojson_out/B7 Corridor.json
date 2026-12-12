@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1585221044",
+      "properties": {
+        "@id": "way/1585221044",
+        "indoor": "corridor",
+        "name": "B7 Corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -81.2000352,
+              43.0116747
+            ],
+            [
+              -81.2005533,
+              43.0115413
+            ],
+            [
+              -81.2005208,
+              43.0114792
+            ],
+            [
+              -81.2000051,
+              43.0116204
+            ],
+            [
+              -81.2000352,
+              43.0116747
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

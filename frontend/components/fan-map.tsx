@@ -39,6 +39,8 @@ const categories: { id: Category; label: string }[] = [
 ];
 
 const markerAssetVersion = "2";
+const DEFAULT_MAP_PITCH = 58;
+const DEFAULT_MAP_BEARING = 225;
 
 const markerAssetPath = (name: string) =>
   `/markers/${name}.png?v=${markerAssetVersion}`;
@@ -87,6 +89,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
   const [placesFailed, setPlacesFailed] = useState(false);
   const [locationChoice, setLocationChoice] = useState("");
   const [mapReady, setMapReady] = useState(false);
+  const [isTopView, setIsTopView] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState(initialFavoriteIds);
   const [favoritesOpen, setFavoritesOpen] = useState(false);
@@ -209,13 +212,14 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       config: {
         basemap: {
           showPointOfInterestLabels: false,
+          show3dBuildings: false,
           lightPreset: "day",
         },
       },
-      center: [-81.2008, 43.0135],
-      zoom: 16.2,
-      pitch: 0,
-      bearing: -21.5,
+      center: [-81.1989, 43.0134],
+      zoom: 16.8,
+      pitch: DEFAULT_MAP_PITCH,
+      bearing: DEFAULT_MAP_BEARING,
       antialias: true,
     });
     map.current = instance;
@@ -268,6 +272,63 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "line-opacity": 0.85,
         },
       });
+      instance.addSource("building-outlines", {
+        type: "geojson",
+        data: "/api/building-outlines",
+      });
+      const outlineColors: Record<string, string> = {
+        A: "#DEB4D0",
+        B: "#96B6DD",
+        C: "#EDAEA9",
+        D: "#D2BFA4",
+        E: "#BCD6EE",
+        F: "#E9E19E",
+        G: "#D18B88",
+        H: "#BCC19F",
+        J: "#C6D99C",
+        K: "#BA909D",
+        L: "#BDBDB2",
+        M: "#B8BFDE",
+        N: "#75C6DE",
+        falcon_house: "#F4C282",
+        preg_house: "#F4C282",
+        merlin_house: "#F4C282",
+        student_center: "#FADFAE",
+        Student_union: "#9ECED3",
+        T: "#ECA56C",
+      };
+      const colorMatch = Object.entries(outlineColors).flatMap(([key, color]) => [key, color]);
+      instance.addLayer({
+        id: "building-outlines-extrusion",
+        type: "fill-extrusion",
+        source: "building-outlines",
+        slot: "middle",
+        paint: {
+          "fill-extrusion-color": ["match", ["get", "outlineKey"], ...colorMatch, "#999999"],
+          "fill-extrusion-height": ["get", "extrusionHeight"],
+          "fill-extrusion-base": 0,
+          "fill-extrusion-opacity": 1,
+        },
+      });
+      instance.addSource("fanshawe-corridors", {
+        type: "geojson",
+        data: "/api/fanshawe-corridors",
+      });
+      instance.addSource("pathway-corridors", {
+        type: "geojson",
+        data: "/api/pathways",
+      });
+      instance.addLayer({
+        id: "pathway-corridors-fill",
+        type: "fill",
+        source: "pathway-corridors",
+        slot: "top",
+        paint: {
+          "fill-color": "#ffffff",
+          "fill-opacity": 0.96,
+          "fill-outline-color": "#ffffff",
+        },
+      });
       instance.addSource("locations", {
         type: "geojson",
         data: {
@@ -303,6 +364,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "locations-layer",
         type: "symbol",
         source: "locations",
+        slot: "top",
         filter: [
           "all",
           ["!=", ["get", "category"], "building"],
@@ -349,6 +411,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "entrance-clusters",
         type: "symbol",
         source: "entrances",
+        slot: "top",
         filter: ["has", "point_count"],
         layout: {
           "icon-image": "entrance-door",
@@ -363,6 +426,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "entrance-unclustered-layer",
         type: "symbol",
         source: "entrances",
+        slot: "top",
         filter: ["!", ["has", "point_count"]],
         layout: {
           "icon-image": "entrance-door",
@@ -377,6 +441,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "parking-clusters",
         type: "symbol",
         source: "parking",
+        slot: "top",
         filter: ["has", "point_count"],
         layout: {
           "icon-image": "parking",
@@ -391,6 +456,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "parking-unclustered-layer",
         type: "symbol",
         source: "parking",
+        slot: "top",
         filter: ["!", ["has", "point_count"]],
         layout: {
           "icon-image": "parking",
@@ -405,6 +471,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "building-locations-layer",
         type: "circle",
         source: "locations",
+        slot: "top",
         filter: ["==", ["get", "category"], "building"],
         paint: {
           "circle-radius": 10,
@@ -419,6 +486,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         id: "building-location-labels-layer",
         type: "symbol",
         source: "locations",
+        slot: "top",
         filter: ["==", ["get", "category"], "building"],
         layout: {
           "text-field": [
@@ -438,6 +506,28 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           "text-opacity": ["interpolate", ["linear"], ["zoom"], 12.8, 0, 14.8, 1],
         },
       });
+      instance.addLayer({
+        id: "fanshawe-corridors-fill",
+        type: "fill",
+        source: "fanshawe-corridors",
+        slot: "top",
+        paint: {
+          "fill-color": "#ffffff",
+          "fill-opacity": 1,
+          "fill-outline-color": "#ffffff",
+        },
+      });
+      // Keep the pins and building labels above both corridor polygon layers.
+      [
+        "route-line-layer",
+        "entrance-clusters",
+        "entrance-unclustered-layer",
+        "parking-clusters",
+        "parking-unclustered-layer",
+        "building-locations-layer",
+        "building-location-labels-layer",
+        "locations-layer",
+      ].forEach((layerId) => instance.moveLayer(layerId));
       instance.on("click", "locations-layer", (event) => {
         const id = event.features?.[0]?.properties?.id;
         const feature = placesRef.current.find((place) => place.properties.id === id);
@@ -1019,6 +1109,28 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           aria-label="Interactive Fanshawe campus map"
         >
           <div className="map" ref={mapContainer} />
+          <button
+            className="top-view-button"
+            type="button"
+            aria-label={isTopView ? "Switch to free map view" : "Switch to top-down map view"}
+            title={isTopView ? "Free view" : "Top view"}
+            disabled={!mapReady || !!mapError}
+            onClick={() => {
+              const nextIsTopView = !isTopView;
+              if (nextIsTopView) {
+                map.current?.resetNorthPitch({ duration: 700 });
+              } else {
+                map.current?.easeTo({
+                  pitch: DEFAULT_MAP_PITCH,
+                  bearing: DEFAULT_MAP_BEARING,
+                  duration: 700,
+                });
+              }
+              setIsTopView(nextIsTopView);
+            }}
+          >
+            {isTopView ? "Free view" : "Top view"}
+          </button>
           {adminUnlocked && (
             <div className="admin-map-hint">Admin mode · select a location to edit, or click an empty spot to add</div>
           )}
