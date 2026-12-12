@@ -35,6 +35,8 @@ const categories: { id: Category; label: string }[] = [
 ];
 
 const markerAssetVersion = "2";
+const DEFAULT_MAP_PITCH = 58;
+const DEFAULT_MAP_BEARING = 225;
 
 const markerAssetPath = (name: string) =>
   `/markers/${name}.png?v=${markerAssetVersion}`;
@@ -82,6 +84,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
   const [placesFailed, setPlacesFailed] = useState(false);
   const [locationChoice, setLocationChoice] = useState("");
   const [mapReady, setMapReady] = useState(false);
+  const [isTopView, setIsTopView] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState(initialFavoriteIds);
   const [favoritesOpen, setFavoritesOpen] = useState(false);
   const [favoritePendingId, setFavoritePendingId] = useState<string | null>(null);
@@ -209,8 +212,8 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       },
       center: [-81.1989, 43.0134],
       zoom: 16.8,
-      pitch: 58,
-      bearing: 225,
+      pitch: DEFAULT_MAP_PITCH,
+      bearing: DEFAULT_MAP_BEARING,
       antialias: true,
     });
     map.current = instance;
@@ -866,12 +869,24 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           <button
             className="top-view-button"
             type="button"
-            aria-label="Switch to top-down map view"
-            title="Top view"
+            aria-label={isTopView ? "Switch to free map view" : "Switch to top-down map view"}
+            title={isTopView ? "Free view" : "Top view"}
             disabled={!mapReady || !!mapError}
-            onClick={() => map.current?.easeTo({ pitch: 0, bearing: 0, duration: 700 })}
+            onClick={() => {
+              const nextIsTopView = !isTopView;
+              if (nextIsTopView) {
+                map.current?.resetNorthPitch({ duration: 700 });
+              } else {
+                map.current?.easeTo({
+                  pitch: DEFAULT_MAP_PITCH,
+                  bearing: DEFAULT_MAP_BEARING,
+                  duration: 700,
+                });
+              }
+              setIsTopView(nextIsTopView);
+            }}
           >
-            Top view
+            {isTopView ? "Free view" : "Top view"}
           </button>
           {adminUnlocked && (
             <div className="admin-map-hint">Admin mode · select a location to edit, or click an empty spot to add</div>
