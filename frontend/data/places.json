@@ -3333,6 +3333,9 @@
       "id": "place-7773bf64-463c-4d93-a31c-e7f622ab9c51",
       "name": "Library Learning Commons",
       "category": "room",
+      "roomCode": "F1066",
+      "buildingCode": "F",
+      "floor": 1,
       "description": "F1066\nMon - Fri: 9am - 5pm"
     },
     "geometry": {
@@ -3541,6 +3544,9 @@
       "id": "place-0868e09f-4a17-49f9-8120-65f60956342e",
       "name": "Study Room A1013",
       "category": "room",
+      "roomCode": "A1013",
+      "buildingCode": "A",
+      "floor": 1,
       "description": "https://fanshawec.libcal.com/spaces?lid=2360&gid=8260&c=0"
     },
     "geometry": {
@@ -3550,6 +3556,19 @@
         43.0123793
       ]
     }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "study-room-a2020",
+      "name": "Study Room A2020",
+      "category": "room",
+      "roomCode": "A2020",
+      "buildingCode": "A",
+      "floor": 2,
+      "description": "https://fanshawec.libcal.com/spaces?lid=2360&gid=6976&c=0"
+    },
+    "geometry": null
   },
   {
     "type": "Feature",
@@ -3605,6 +3624,9 @@
       "id": "place-c8a1fe14-8f61-4134-93ac-ba8e78b905e7",
       "name": "Mend",
       "category": "room",
+      "roomCode": "A1001",
+      "buildingCode": "A",
+      "floor": 1,
       "description": ""
     },
     "geometry": {
