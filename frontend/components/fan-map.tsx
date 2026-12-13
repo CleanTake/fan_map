@@ -1140,21 +1140,6 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         </div>
 
         <div className="topbar-actions">
-          <button className="admin-button" type="button" aria-expanded={directionsOpen} onClick={() => {
-            setPickPoint(null); pickPointRef.current = null;
-            setMapStart(null); setMapEnd(null);
-            map.current?.easeTo({ pitch: 0, duration: 300 });
-            setReferenceOpen(false);
-            setWalkingRoute(null);
-            setDirectionsTarget(selectedLocation?.properties.id ?? "");
-            setDirectionsSession((session) => session + 1);
-            setDirectionsOpen(!directionsOpen);
-          }}>Directions</button>
-          <button className="admin-button" type="button" aria-expanded={referenceOpen} onClick={() => {
-            setPickPoint(null); pickPointRef.current = null;
-            setReferenceOpen(!referenceOpen);
-            if (!referenceOpen) { setDirectionsOpen(false); setWalkingRoute(null); setAdminMode(false); }
-          }}>Review campus map</button>
           <button
             className="location-button"
             onClick={showMyLocation}
