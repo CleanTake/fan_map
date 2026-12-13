@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Category, LocationFeature } from "@/lib/place-types";
 import { isMappedPoint } from "@/lib/place-types";
+import { campusFloorScope, getFloorInventory, includeRoomFloors, matchesFloorScope, readRoomCode, type FloorScope } from "@/lib/floor-filters";
 import type { AuthUser } from "@/lib/auth/types";
 import PublishedLocationDetails from "@/components/published-location-details";
 import LocationReportForm from "@/components/location-report-form";
@@ -104,6 +105,9 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
   const [placesLoaded, setPlacesLoaded] = useState(false);
   const [placesFailed, setPlacesFailed] = useState(false);
   const [locationChoice, setLocationChoice] = useState("");
+  const [floorScope, setFloorScope] = useState<FloorScope>(campusFloorScope);
+  const [roomSearchMessage, setRoomSearchMessage] = useState("");
+  const [floorResultsDismissed, setFloorResultsDismissed] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [directionsTarget, setDirectionsTarget] = useState("");
@@ -149,7 +153,15 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
   const adminUnlockedRef = useRef(false);
   const placesRef = useRef(places);
   const deletedPlaceIdsRef = useRef(deletedPlaceIds);
-  const activePlaces = useMemo(() => places.filter((place) => !deletedPlaceIds.includes(place.properties.id)), [places, deletedPlaceIds]);
+  const activePlaces = useMemo(() => includeRoomFloors(places.filter((place) => !deletedPlaceIds.includes(place.properties.id))), [places, deletedPlaceIds]);
+  const buildingFloors = useMemo(() => getFloorInventory(activePlaces), [activePlaces]);
+  const buildingOptions = [...buildingFloors].sort(([a], [b]) => a.localeCompare(b));
+  const selectedBuilding = buildingFloors.get(floorScope.building);
+  const floorOptions = floorScope.building
+    ? selectedBuilding?.floors ?? []
+    : [...new Set(buildingOptions.flatMap(([, building]) => building.floors))].sort((a, b) => a - b);
+  const filteringByFloor = Boolean(floorScope.building) || floorScope.floor !== null;
+  const showLocationDetails = Boolean(selectedLocation || (!floorResultsDismissed && (filteringByFloor || roomSearchMessage)));
   const choiceLabels = useMemo(() => {
     const counts = new Map<string, number>();
     const positions = new Map<string, number>();
@@ -175,12 +187,22 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
       return [id, label];
     }));
   }, [activePlaces]);
-  const visiblePlaces = useMemo(() => activePlaces.filter((place) => selectedCategories.includes(place.properties.category)), [activePlaces, selectedCategories]);
+  const categoryPlaces = useMemo(() => activePlaces.filter((place) => selectedCategories.includes(place.properties.category)), [activePlaces, selectedCategories]);
+  const visiblePlaces = useMemo(() => categoryPlaces.filter((place) => {
+    const { buildingCode, category } = place.properties;
+    if (matchesFloorScope(place, floorScope)) return true;
+    // Keep building and entrance markers as context when browsing an indoor floor.
+    return floorScope.floor !== null && buildingCode && (category === "building" || category === "entrance") &&
+      (floorScope.building ? buildingCode === floorScope.building : buildingFloors.get(buildingCode)?.floors.includes(floorScope.floor));
+  }), [buildingFloors, categoryPlaces, floorScope]);
+  const floorResults = filteringByFloor ? categoryPlaces.filter((place) =>
+    place.properties.category !== "building" && matchesFloorScope(place, floorScope)) : [];
+  const roomChoices = [...new Set(activePlaces.flatMap(({ properties }) => properties.roomCode ? [properties.roomCode] : []))];
   const visiblePlacesRef = useRef(visiblePlaces);
   const favoriteFeatures = useMemo(() => favoriteIds.flatMap((id) => {
-    const feature = places.find((place) => place.properties.id === id && !deletedPlaceIds.includes(id));
+    const feature = activePlaces.find((place) => place.properties.id === id);
     return feature ? [feature] : [];
-  }), [favoriteIds, places, deletedPlaceIds]);
+  }), [favoriteIds, activePlaces]);
   const selectedIsFavorite = !!selectedLocation && favoriteIds.includes(selectedLocation.properties.id);
   const awaitingCount = activePlaces.filter((place) => !isMappedPoint(place)).length;
 
@@ -195,10 +217,13 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         setDeletedPlaceIds(deletedIds);
         setPlacesLoaded(true);
         if (initialLocationId) {
-          const location = places.find((place) => place.properties.id === initialLocationId);
+          const location = includeRoomFloors(places).find((place) => place.properties.id === initialLocationId);
           setSelectedLocation(location ?? null);
           setLocationChoice(location?.properties.name ?? "");
           setRequestedLocationMissing(!location);
+          if (location?.properties.category === "building" && location.properties.buildingCode) {
+            setFloorScope({ building: location.properties.buildingCode, floor: null });
+          }
         }
       })
       .catch(() => {
@@ -586,6 +611,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         if (feature && !deletedPlaceIdsRef.current.includes(feature.properties.id)) {
           setSelectedLocation(feature);
           setLocationChoice(feature.properties.name);
+          setRoomSearchMessage("");
         }
       });
       instance.on("click", "entrance-clusters", (event) => {
@@ -663,6 +689,11 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
         if (feature && !deletedPlaceIdsRef.current.includes(feature.properties.id)) {
           setSelectedLocation(feature);
           setLocationChoice(feature.properties.name);
+          setRoomSearchMessage("");
+          if (feature.properties.buildingCode) {
+            const building = feature.properties.buildingCode;
+            setFloorScope((current) => current.building === building ? current : { building, floor: null });
+          }
         }
       });
       instance.on("mouseenter", "locations-layer", () => {
@@ -746,7 +777,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
   }, []);
 
   useEffect(() => {
-    placesRef.current = places;
+    placesRef.current = activePlaces;
     deletedPlaceIdsRef.current = deletedPlaceIds;
     visiblePlacesRef.current = visiblePlaces;
     const source = map.current?.getSource("locations") as
@@ -780,7 +811,7 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           .filter(isMappedPoint),
       });
     }
-  }, [places, deletedPlaceIds, visiblePlaces]);
+  }, [activePlaces, deletedPlaceIds, visiblePlaces]);
 
   useEffect(() => {
     const instance = map.current;
@@ -885,13 +916,61 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
     }
   };
 
-  const selectPlace = (feature: LocationFeature) => {
+  const selectPlace = (feature: LocationFeature, scope?: FloorScope) => {
+    const { buildingCode, category } = feature.properties;
+    if (scope) setFloorScope(scope);
+    else if (category === "building" && buildingCode) {
+      setFloorScope((current) => current.building === buildingCode ? current : { building: buildingCode, floor: null });
+    } else if (!matchesFloorScope(feature, floorScope)) {
+      setFloorScope(campusFloorScope);
+    }
+    setRoomSearchMessage("");
     setSelectedLocation(feature);
     setLocationChoice(feature.properties.name);
     setSelectedCategories((current) => current.includes(feature.properties.category) ? current : [...current, feature.properties.category]);
     if (mapReady && !mapError && isMappedPoint(feature)) {
       map.current?.flyTo({ center: feature.geometry.coordinates as [number, number], zoom: 17 });
     }
+  };
+
+  const changeFloorScope = (scope: FloorScope) => {
+    setFloorScope(scope);
+    setFloorResultsDismissed(false);
+    setRoomSearchMessage("");
+    if (selectedLocation && (selectedLocation.properties.category === "building"
+      ? scope.building !== selectedLocation.properties.buildingCode
+      : !matchesFloorScope(selectedLocation, scope))) {
+      setSelectedLocation(null);
+      setLocationChoice("");
+    }
+  };
+
+  const searchLocations = (value: string) => {
+    setLocationChoice(value);
+    setRoomSearchMessage("");
+    const room = readRoomCode(value);
+    if (room) {
+      setFloorResultsDismissed(false);
+      const matches = activePlaces.filter((place) => readRoomCode(place.properties.roomCode ?? "")?.code === room.code);
+      const match = matches[0];
+      if (match) {
+        const scope = { building: match.properties.buildingCode ?? room.building, floor: match.properties.floor ?? room.floor };
+        if (matches.length === 1) selectPlace(match, scope);
+        else {
+          setFloorScope(scope);
+          setSelectedLocation(null);
+          setSelectedCategories((current) => [...new Set([...current, ...matches.map((place) => place.properties.category)])]);
+          setRoomSearchMessage(`${matches.length} places are listed for ${room.code}. Choose a result below.`);
+        }
+        return;
+      }
+      if (buildingFloors.has(room.building)) {
+        setRoomSearchMessage(`${room.code} suggests floor ${room.floor} in ${buildingFloors.get(room.building)?.name}. No place is listed for this room.`);
+      }
+    }
+    const feature = categoryPlaces.find((place) => choiceLabels.get(place.properties.id) === value);
+    if (feature) selectPlace(feature);
+    else setSelectedLocation(null);
   };
 
   const updateFavorite = async (feature: LocationFeature, save: boolean) => {
@@ -1189,11 +1268,31 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
               >
                   <SlidersHorizontal size={20} />
                   <span className="filter-count">
-                      {selectedCategories.length}
+                      {selectedCategories.length + Number(Boolean(floorScope.building)) + Number(floorScope.floor !== null)}
                   </span>
               </button>
               {isFilterOpen && (
                   <div className="filter-popup">
+                    <fieldset className="floor-filter-fields">
+                      <legend>Building and floor</legend>
+                      <div className="floor-filter-grid">
+                        <label className="form-field">
+                          Building
+                          <select value={floorScope.building} onChange={(event) => changeFloorScope({ building: event.target.value, floor: null })}>
+                            <option value="">All buildings</option>
+                            {buildingOptions.map(([code, building]) => <option key={code} value={code}>{building.name}</option>)}
+                          </select>
+                        </label>
+                        <label className="form-field">
+                          Floor
+                          <select value={floorScope.floor ?? ""} disabled={!floorOptions.length} onChange={(event) => changeFloorScope({ ...floorScope, floor: event.target.value === "" ? null : Number(event.target.value) })}>
+                            <option value="">All floors</option>
+                            {floorOptions.map((floor) => <option key={floor} value={floor}>Floor {floor}</option>)}
+                          </select>
+                        </label>
+                      </div>
+                      <p className="field-hint">{floorOptions.length ? "Floors with listed places" : "Floor information unavailable"}</p>
+                    </fieldset>
                       <fieldset>
                           <legend>Location types</legend>
                           <div className="category-filter-grid">
@@ -1227,26 +1326,19 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
                       selectedLocation.properties.name
                     : locationChoice
                 }
-                placeholder="Search locations..."
-                disabled={!placesLoaded || !visiblePlaces.length}
-                onChange={(event) => {
-                  const value = event.target.value;
-                  setLocationChoice(value);
-
-                  const feature = visiblePlaces.find(
-                    (place) => choiceLabels.get(place.properties.id) === value
-                  );
-                  if (feature) selectPlace(feature);
-                  else setSelectedLocation(null);
-                }}
+                aria-label="Search locations or rooms"
+                placeholder="Search locations or rooms..."
+                disabled={!placesLoaded || !activePlaces.length}
+                onChange={(event) => searchLocations(event.target.value)}
               />
               <datalist id="location-options">
-                {visiblePlaces.map((place) => (
+                {categoryPlaces.map((place) => (
                   <option
                     key={place.properties.id}
                     value={choiceLabels.get(place.properties.id)}
                   />
                 ))}
+                {roomChoices.map((code) => <option key={code} value={code} />)}
               </datalist>
             </div>
         </div>
@@ -1410,22 +1502,40 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
           </div>
         </section>
 
-        <div className={`map-details-overlay ${selectedLocation ? "is-visible" : ""}`}>
+        <div className={`map-details-overlay ${showLocationDetails ? "is-visible" : ""}`}>
             <aside
               className="details-panel"
               aria-label="Location details"
               aria-live="polite"
             >
-              {selectedLocation ? (
-                <>
-                  <button
-                    className="details-close"
-                    onClick={() => setSelectedLocation(null)}
-                    aria-label="Close location details"
-                  >
-                    ×
-                  </button>
-
+              {showLocationDetails && <button className="details-close" type="button" onClick={() => {
+                setSelectedLocation(null);
+                setFloorResultsDismissed(true);
+              }} aria-label="Close location details">×</button>}
+          {roomSearchMessage && <p className="sidebar-intro" role="status">{roomSearchMessage}</p>}
+          {filteringByFloor && (
+            <details className="floor-results" open={!selectedLocation || selectedLocation.properties.category === "building"}>
+              <summary>
+                <strong>{selectedBuilding?.name ?? "All buildings"} · {floorScope.floor === null ? "All floors" : `Floor ${floorScope.floor}`}</strong>
+                <span>{floorResults.length} {floorResults.length === 1 ? "place" : "places"}</span>
+              </summary>
+              <button className="admin-button" type="button" aria-expanded={isFilterOpen} onClick={() => setIsFilterOpen((open) => !open)}>Change filters</button>
+              {floorResults.length ? (
+                <ul className="favorites-list">
+                  {floorResults.map((place) => (
+                    <li key={place.properties.id}>
+                      <button className="favorite-open floor-result" type="button" onClick={() => selectPlace(place)} aria-current={selectedLocation?.properties.id === place.properties.id ? "true" : undefined}>
+                        <strong>{place.properties.name}</strong>
+                        <small>{[place.properties.roomCode, !isMappedPoint(place) && "Map pin pending"].filter(Boolean).join(" · ")}</small>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p className="sidebar-intro">No places match these filters.</p>}
+            </details>
+          )}
+          {selectedLocation ? (
+            <>
               <p className="eyebrow">{selectedLocation.properties.category}</p>
               <h2>{selectedLocation.properties.name}</h2>
               <p>{selectedLocation.properties.description}</p>
@@ -1441,6 +1551,9 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
               </button> : <Link href="/sign-in" className="favorite-sign-in">☆ Sign in to save this location</Link>}
               {user?.role !== "admin" && <LocationReportForm key={selectedLocation.properties.id} location={selectedLocation} />}
               <PublishedLocationDetails feature={selectedLocation} />
+              {selectedLocation.properties.category === "room" && selectedLocation.properties.floor != null && (
+                <div className="info-row"><span>Campus location</span><strong>{selectedLocation.properties.roomCode} · Floor {selectedLocation.properties.floor}</strong></div>
+              )}
               {selectedLocation.properties.availability && (
                 <div className="info-row">
                   <span>Availability</span>
@@ -1502,13 +1615,13 @@ export default function FanMap({ user, initialFavoriteIds = [], initialLocationI
                   ))}
                 </div>
               )}
-              </>
-            ) : (
-              <p className="sidebar-intro">
-                Click a location on the map or select one from the list to see more details.
-              </p>
-            )}
-          </aside>
+            </>
+          ) : !filteringByFloor && !roomSearchMessage && (
+            <p className="sidebar-intro">
+              Click a location on the map or select one from the list to see more details.
+            </p>
+          )}
+        </aside>
         </div>
       </section>
     </main>

@@ -266,6 +266,11 @@ h3 { font-size: .9rem; }
     font-weight: 600;
     margin-bottom: 16px;
 }
+.filter-popup .floor-filter-fields { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.floor-filter-fields legend { margin-bottom: 8px; }
+.floor-filter-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; }
+.floor-filter-grid .form-field { min-width: 0; margin: 0; }
+.floor-filter-grid select { min-width: 0; }
 .category-filter-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -440,6 +445,12 @@ legend { padding: 0 0 9px; font-size: .68rem; letter-spacing: .08em; color: var(
 .delete-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; }
 .details-panel { overflow-y: auto; min-height: 0;}
 .details-panel h2 { margin-bottom: 7px; }
+.floor-results { margin-bottom: 17px; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.floor-results summary { cursor: pointer; margin-bottom: 8px; }
+.floor-results summary span { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; }
+.floor-results .admin-button { margin-bottom: 9px; }
+.floor-results .floor-result { display: grid; gap: 2px; }
+.floor-result small { color: var(--muted); }
 .info-row { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 13px; }
 .info-row span { display: block; margin-bottom: 4px; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .info-row strong { font-size: .83rem; line-height: 1.45; }
