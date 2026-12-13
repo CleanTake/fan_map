@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
-import { deletePlace, readPlaceState, savePlace, updatePlace } from "../lib/places-repository.ts";
+import { createDatabasePlaceRepository, deletePlace, readPlaceState, savePlace, updatePlace } from "../lib/places-repository.ts";
 import type { PlaceFiles } from "../lib/places-repository.ts";
 import type { LocationFeature } from "../lib/place-types.ts";
 import { getLaunchLocationIds } from "../lib/favorites/locations.ts";
@@ -94,6 +94,32 @@ test("concurrent admin additions and edits do not overwrite each other", async (
   });
 });
 
+test("database-backed places survive a new instance without rewriting the catalog", async () => {
+  await fixture(async (files) => {
+    const seed = await readFile(files.placesFile, "utf8");
+    const path = join(dirname(files.placesFile), "places.sqlite");
+    const store = new AuthStore(path);
+    let reopenedStore: AuthStore | undefined;
+    try {
+      const places = createDatabasePlaceRepository(() => store.database(), files);
+      const added = await places.add({ name: "New room", category: "room", description: "", coordinates: [-81.2, 43.01] });
+      const updated = await places.update("registrar", { name: "New registrar", category: "service", description: "Moved", coordinates: null });
+      assert.equal(updated?.properties.roomCode, "E1012");
+      assert.deepEqual((await Promise.all([places.remove("main-building"), places.remove("main-building")])).sort(), [false, true]);
+
+      const nextStore = new AuthStore(path);
+      reopenedStore = nextStore;
+      const reopened = createDatabasePlaceRepository(() => nextStore.database(), files);
+      assert.deepEqual(await reopened.read(), { places: [updated, added], deletedIds: ["main-building"] });
+      assert.equal(await reopened.update("main-building", { name: "Revive", category: "building", description: "", coordinates: null }), null);
+      assert.equal(await readFile(files.placesFile, "utf8"), seed);
+    } finally {
+      reopenedStore?.close();
+      store.close();
+    }
+  });
+});
+
 test("place APIs enforce account roles, origins, validation and persisted CRUD", async () => {
   await fixture(async (files) => {
     const store = new AuthStore(":memory:");
@@ -108,11 +134,11 @@ test("place APIs enforce account roles, origins, validation and persisted CRUD",
       });
     }
     try {
-      const regular = store.createUser("regular@example.com", "test-hash");
-      const admin = store.setLocalAdmin("admin", "test-hash");
-      const registeredToken = store.createSession(regular.id).token;
-      const adminToken = store.createSession(admin.id).token;
-      const expiredToken = store.createSession(admin.id, 0).token;
+      const regular = await store.createUser("regular@example.com", "test-hash");
+      const admin = await store.setLocalAdmin("admin", "test-hash");
+      const registeredToken = (await store.createSession(regular.id)).token;
+      const adminToken = (await store.createSession(admin.id)).token;
+      const expiredToken = (await store.createSession(admin.id, 0)).token;
       for (const [method, action] of [["POST", handlers.add], ["PATCH", handlers.update], ["DELETE", handlers.remove]] as const) {
         assert.equal((await action(request(method, undefined, input))).status, 401);
         assert.equal((await action(request(method, registeredToken, input))).status, 403);
@@ -132,11 +158,11 @@ test("place APIs enforce account roles, origins, validation and persisted CRUD",
       const createdResponse = await handlers.add(request("POST", adminToken, input));
       assert.equal(createdResponse.status, 201);
       const created = await createdResponse.json();
-      store.addFavorite(regular.id, created.properties.id);
+      await store.addFavorite(regular.id, created.properties.id);
       const edit = await handlers.update(request("PATCH", adminToken, { ...input, name: "Edited", category: "food", coordinates: [-81.21, 43.02] }, created.properties.id));
       assert.equal(edit.status, 200);
       assert.equal((await edit.json()).properties.id, created.properties.id);
-      assert.deepEqual(store.listFavoriteIds(regular.id), [created.properties.id]);
+      assert.deepEqual((await store.listFavoriteIds(regular.id)), [created.properties.id]);
       const list = await (await handlers.list()).json();
       assert.equal(list.places.find((place: LocationFeature) => place.properties.id === created.properties.id)?.properties.name, "Edited");
       assert.equal((await handlers.update(request("PATCH", adminToken, { ...input, coordinates: null }, "registrar"))).status, 200);
@@ -144,9 +170,9 @@ test("place APIs enforce account roles, origins, validation and persisted CRUD",
       assert.equal((await getLaunchLocationIds(files)).has(created.properties.id), false);
       assert.equal((await handlers.update(request("PATCH", adminToken, input, created.properties.id))).status, 404);
       assert.equal((await handlers.remove(request("DELETE", adminToken, undefined, "missing"))).status, 404);
-      store.database.prepare("UPDATE users SET role = 'registered' WHERE id = ?").run(admin.id);
+      await (await store.database()).execute({ sql: "UPDATE users SET role = 'registered' WHERE id = ?", args: [admin.id] });
       assert.equal((await handlers.add(request("POST", adminToken, input))).status, 403);
-      store.revokeSession(adminToken);
+      await store.revokeSession(adminToken);
       assert.equal((await handlers.add(request("POST", adminToken, input))).status, 401);
     } finally {
       store.close();

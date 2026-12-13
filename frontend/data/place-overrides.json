@@ -117,7 +117,12 @@
       "id": "place-437b38fa-c46d-49d2-9426-04669a8bd095",
       "name": "Parking Lot 5",
       "category": "parking",
-      "description": "General (Daily) Lot Open to anyone; pay-per-entry via license plate (credit, debit, FANCard, Apple/Google Pay) $6.50 per entry"
+      "description": "General (Daily) Lot Open to anyone; pay-per-entry via license plate (credit, debit, FANCard, Apple/Google Pay) $6.50 per entry",
+      "navigationStatus": "mapped-access",
+      "navigationCoordinates": [
+        -81.20464943819869,
+        43.012191508398345
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -133,7 +138,8 @@
       "id": "place-497e44cb-df8b-458d-82e9-1ebe3c3d6d7c",
       "name": "Parking Lot 10",
       "category": "parking",
-      "description": "Reserved Permit Out-of-town students only (must live outside London / LTC service area; requires lottery/application via the Fanshawe Parking Portal) $60/mo, $200/term, or $400 (2 terms)"
+      "description": "Reserved Permit Out-of-town students only (must live outside London / LTC service area; requires lottery/application via the Fanshawe Parking Portal) $60/mo, $200/term, or $400 (2 terms)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -437,7 +443,8 @@
       "id": "place-b513b386-d0e7-4020-9ae9-e2423eaea77c",
       "name": "Parking P10",
       "category": "parking",
-      "description": "Metered Parking\n$3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking\n$3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -453,7 +460,8 @@
       "id": "place-a22804d8-c71f-47dc-a970-1d2450773088",
       "name": "Parking P9",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -485,7 +493,8 @@
       "id": "place-b2cad4dc-1553-4241-9bcf-ad5b6f1d6c9c",
       "name": "Parking Lot 3",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -501,7 +510,8 @@
       "id": "place-4d775983-73e7-43cd-a707-33d3f0c43080",
       "name": "Parking Lot 1",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -517,7 +527,8 @@
       "id": "place-2495425f-0204-41d5-a2fd-00c0aae21dbf",
       "name": "Parking Lot 2",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -549,7 +560,8 @@
       "id": "place-9a909cb4-1391-4e10-a91c-3c0aa03258b2",
       "name": "Parking Lot 9",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -565,7 +577,8 @@
       "id": "place-aba1f23c-a0a6-4ea2-86ed-62162fc2fcc1",
       "name": "Parking Lot 8",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -581,7 +594,8 @@
       "id": "place-ae1ac5b9-349b-471b-9cf3-aed5501c63d6",
       "name": "Parking Lot 7",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -597,7 +611,8 @@
       "id": "place-ab179032-1b8e-400a-8c7e-14c8b3c4dd84",
       "name": "Parking P14",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -613,7 +628,12 @@
       "id": "place-0676eac0-54f7-47e6-9d63-b5106b1f1b0b",
       "name": "Building J",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "J",
+      "navigationCoordinates": [
+        -81.20124916005088,
+        43.01354098764046
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -629,7 +649,12 @@
       "id": "place-f9980377-94ac-4003-bbe1-199912fb8fc4",
       "name": "Building B",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "B",
+      "navigationCoordinates": [
+        -81.20100618827063,
+        43.01182879757319
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -693,7 +718,12 @@
       "id": "place-cacd656d-7105-4dc6-ae33-b042b6fdff8c",
       "name": "Fanshawe College Wellness & Fitness Centre",
       "category": "service",
-      "description": "(J1003)\nMon - Fri: 7am - 10pm\nSat - Sun: 11am - 7pm"
+      "description": "(J1003)\nMon - Fri: 7am - 10pm\nSat - Sun: 11am - 7pm",
+      "buildingCode": "J",
+      "navigationCoordinates": [
+        -81.20109228167699,
+        43.01324607102356
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -789,7 +819,12 @@
       "id": "place-4bf19f41-4f99-4c5a-8007-56beea401133",
       "name": "Office of the Registrar",
       "category": "service",
-      "description": "E1012\nMon - Fri: 9am - 4pm"
+      "description": "E1012\nMon - Fri: 9am - 4pm",
+      "buildingCode": "E",
+      "navigationCoordinates": [
+        -81.19882050463696,
+        43.01305541274261
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -869,6 +904,9 @@
       "id": "place-7773bf64-463c-4d93-a31c-e7f622ab9c51",
       "name": "Library Learning Commons",
       "category": "room",
+      "roomCode": "F1066",
+      "buildingCode": "F",
+      "floor": 1,
       "description": "Mon - Fri: 9am - 5pm\n1st Floor: \nhttps://fanshawec.libcal.com/spaces?lid=2360&gid=4728&c=0\n2nd Floor: \nhttps://fanshawec.libcal.com/spaces?lid=2360&gid=6928&c=0"
     },
     "geometry": {
@@ -899,15 +937,134 @@
     "type": "Feature",
     "properties": {
       "id": "place-0868e09f-4a17-49f9-8120-65f60956342e",
-      "name": "Study Rooms",
+      "name": "Study Room A1013",
       "category": "room",
-      "description": "A1013: https://fanshawec.libcal.com/spaces?lid=2360&gid=8260&c=0\nA2020: https://fanshawec.libcal.com/spaces?lid=2360&gid=6976&c=0"
+      "roomCode": "A1013",
+      "buildingCode": "A",
+      "floor": 1,
+      "description": "https://fanshawec.libcal.com/spaces?lid=2360&gid=8260&c=0"
     },
     "geometry": {
       "type": "Point",
       "coordinates": [
         -81.1983992,
         43.0123793
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20143270946049,
+        43.01346757470938
+      ]
+    },
+    "properties": {
+      "id": "gym-1-2",
+      "name": "Gym 1 & 2",
+      "category": "gym",
+      "catalogCategory": "health_wellness",
+      "description": "Gym 1 & 2 — Room J1015, J Building (Student Wellness Centre), Floor 1 Gym 1 & 2 area labelled in Building J on the supplied plan.",
+      "groups": [
+        "health"
+      ],
+      "launchLabels": [
+        "Gyms"
+      ],
+      "status": "open",
+      "resolutionStatus": "reference-map-landmark",
+      "roomCode": "J1015",
+      "buildingCode": "J",
+      "floor": 1,
+      "sourceIds": [
+        "campus-map",
+        "user-campus-plan"
+      ],
+      "aliases": [
+        "Glenn Johnston Athletics Centre"
+      ],
+      "navigationCoordinates": [
+        -81.20123993191125,
+        43.01352363964337
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20156190341547,
+        43.01371044644434
+      ]
+    },
+    "properties": {
+      "id": "gym-3",
+      "name": "Gym 3",
+      "category": "gym",
+      "catalogCategory": "health_wellness",
+      "description": "Gym 3 — Room J1032, J Building (Student Wellness Centre), Floor 1 Gym 3 area labelled on the supplied plan.",
+      "groups": [
+        "health"
+      ],
+      "launchLabels": [
+        "Gyms"
+      ],
+      "status": "open",
+      "resolutionStatus": "reference-map-landmark",
+      "roomCode": "J1032",
+      "buildingCode": "J",
+      "floor": 1,
+      "sourceIds": [
+        "campus-map",
+        "user-campus-plan"
+      ],
+      "navigationCoordinates": [
+        -81.20136912586621,
+        43.01376651115662
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20059497551958,
+        43.012729647442015
+      ]
+    },
+    "properties": {
+      "id": "security-control-centre",
+      "name": "Security Control Centre & Lost and Found",
+      "category": "service",
+      "catalogCategory": "student_services",
+      "description": "Security Control Centre & Lost and Found — Room D1027, D Building, Floor 1 Security Control Centre area labelled on the supplied plan; its exact room doorway remains approximate.",
+      "groups": [
+        "student-services"
+      ],
+      "launchLabels": [
+        "Campus security"
+      ],
+      "status": "open",
+      "resolutionStatus": "reference-map-landmark",
+      "roomCode": "D1027",
+      "buildingCode": "D",
+      "floor": 1,
+      "sourceIds": [
+        "campus-map",
+        "std03",
+        "campus-security",
+        "user-campus-plan"
+      ],
+      "aliases": [
+        "Campus Security"
+      ],
+      "navigationCoordinates": [
+        -81.20046449464355,
+        43.01266743500593
       ]
     }
   }

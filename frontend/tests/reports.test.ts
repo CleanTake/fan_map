@@ -24,12 +24,12 @@ function request(method: string, token?: string, body?: unknown, query = "", hea
   });
 }
 
-function fixture() {
+async function fixture() {
   const store = new AuthStore(":memory:");
-  const regular = store.createUser("reporter@example.com", "test-hash");
-  const admin = store.setLocalAdmin("admin", "test-hash");
-  const regularToken = store.createSession(regular.id).token;
-  const adminToken = store.createSession(admin.id).token;
+  const regular = await store.createUser("reporter@example.com", "test-hash");
+  const admin = await store.setLocalAdmin("admin", "test-hash");
+  const regularToken = (await store.createSession(regular.id)).token;
+  const adminToken = (await store.createSession(admin.id)).token;
   let places = [location];
   const handlers = createReportHandlers(() => store, async () => places, {
     global: new RateLimiter(1000, 60000), submitter: new RateLimiter(1000, 60000),
@@ -38,7 +38,7 @@ function fixture() {
 }
 
 test("guests and registered users can report an active location; admins cannot submit", async () => {
-  const { store, handlers, regular, regularToken, adminToken } = fixture();
+  const { store, handlers, regular, regularToken, adminToken } = await fixture();
   try {
     const guest = await handlers.submit(request("POST", undefined, reportBody));
     assert.equal(guest.status, 201);
@@ -49,22 +49,22 @@ test("guests and registered users can report an active location; admins cannot s
     const user = await handlers.submit(request("POST", regularToken, { ...reportBody, message: "  The map pin is on the wrong building.  " }));
     assert.equal(user.status, 201);
     assert.equal((await handlers.submit(request("POST", adminToken, reportBody))).status, 403);
-    const reports = listReports(store, "open", 1);
+    const reports = await listReports(store, "open", 1);
     assert.equal(reports.total, 2);
     assert.equal(Object.getPrototypeOf(reports.reports[0]), Object.prototype, "Reports must serialize as Server Component props");
     assert.deepEqual(reports.reports.map((report) => report.reporterType), ["registered", "guest"]);
     assert.equal(reports.reports[0].message, "The map pin is on the wrong building.");
     assert.equal(reports.reports[0].locationName, "Registrar");
-    assert.equal(store.database.prepare("SELECT reporter_user_id FROM location_reports WHERE id = ?").get((await user.json()).id)?.reporter_user_id, regular.id);
-    assert.equal(store.database.prepare("SELECT reporter_user_id FROM location_reports WHERE id = ?").get(receipt.id)?.reporter_user_id, null);
+    assert.equal((await (await store.database()).execute({ sql: "SELECT reporter_user_id FROM location_reports WHERE id = ?", args: [(await user.json()).id] })).rows[0]?.reporter_user_id, regular.id);
+    assert.equal((await (await store.database()).execute({ sql: "SELECT reporter_user_id FROM location_reports WHERE id = ?", args: [receipt.id] })).rows[0]?.reporter_user_id, null);
   } finally { store.close(); }
 });
 
 test("only a current admin can list reports, resolve them or reopen them", async () => {
-  const { store, handlers, admin, adminToken, regularToken } = fixture();
+  const { store, handlers, admin, adminToken, regularToken } = await fixture();
   try {
     const { id } = await (await handlers.submit(request("POST", undefined, reportBody))).json();
-    const expired = store.createSession(admin.id, 0).token;
+    const expired = (await store.createSession(admin.id, 0)).token;
     for (const token of [undefined, "forged-session", expired, regularToken]) {
       const expected = token === regularToken ? 403 : 401;
       assert.equal((await handlers.list(request("GET", token))).status, expected);
@@ -75,31 +75,31 @@ test("only a current admin can list reports, resolve them or reopen them", async
     assert.equal(open.headers.get("cache-control"), "no-store");
     assert.equal(open.headers.get("vary"), "Cookie");
     assert.equal((await open.json()).reports[0].id, id);
-    store.database.prepare("UPDATE location_reports SET created_at = 100, updated_at = 100 WHERE id = ?").run(id);
+    await (await store.database()).execute({ sql: "UPDATE location_reports SET created_at = 100, updated_at = 100 WHERE id = ?", args: [id] });
     const resolved = await handlers.update(request("PATCH", adminToken, { id, status: "resolved" }));
     assert.equal(resolved.status, 200);
     const updated = (await resolved.json()).report;
     assert.equal(updated.status, "resolved");
     assert.equal(updated.createdAt, 100);
     assert.ok(updated.updatedAt > 100);
-    assert.equal(store.database.prepare("SELECT reviewed_by FROM location_reports WHERE id = ?").get(id)?.reviewed_by, admin.id);
+    assert.equal((await (await store.database()).execute({ sql: "SELECT reviewed_by FROM location_reports WHERE id = ?", args: [id] })).rows[0]?.reviewed_by, admin.id);
     assert.equal((await (await handlers.list(request("GET", adminToken))).json()).total, 0);
     assert.equal((await (await handlers.list(request("GET", adminToken, undefined, "?status=resolved"))).json()).total, 1);
     const repeated = await handlers.update(request("PATCH", adminToken, { id, status: "resolved" }));
     assert.equal((await repeated.json()).report.updatedAt, updated.updatedAt);
     assert.equal((await handlers.update(request("PATCH", adminToken, { id, status: "open" }))).status, 200);
-    assert.equal(listReports(store, "open", 1).total, 1);
+    assert.equal((await listReports(store, "open", 1)).total, 1);
     assert.equal((await handlers.update(request("PATCH", adminToken, { id: 99999, status: "resolved" }))).status, 404);
-    store.database.prepare("UPDATE users SET role = 'registered' WHERE id = ?").run(admin.id);
+    await (await store.database()).execute({ sql: "UPDATE users SET role = 'registered' WHERE id = ?", args: [admin.id] });
     assert.equal((await handlers.list(request("GET", adminToken))).status, 403);
     assert.equal((await handlers.update(request("PATCH", adminToken, { id, status: "resolved" }))).status, 403);
-    store.revokeSession(adminToken);
+    await store.revokeSession(adminToken);
     assert.equal((await handlers.list(request("GET", adminToken))).status, 401);
   } finally { store.close(); }
 });
 
 test("invalid, foreign-origin and oversized reports cannot create or change records", async () => {
-  const { store, handlers, adminToken } = fixture();
+  const { store, handlers, adminToken } = await fixture();
   try {
     for (const body of [null, [], {}, { ...reportBody, message: "  " }, { ...reportBody, message: "x".repeat(1001) }, { ...reportBody, locationId: "../file" }, { ...reportBody, status: "resolved" }, { ...reportBody, reporter_user_id: "someone-else" }, { ...reportBody, locationName: "Fake" }]) {
       assert.equal((await handlers.submit(request("POST", undefined, body))).status, 400);
@@ -119,12 +119,12 @@ test("invalid, foreign-origin and oversized reports cannot create or change reco
     for (const query of ["?status=invalid", "?page=0", "?page=-1", "?page=1.5", "?page=99999999999"]) {
       assert.equal((await handlers.list(request("GET", adminToken, undefined, query))).status, 400);
     }
-    assert.equal(listReports(store, "all", 1).total, 0);
+    assert.equal((await listReports(store, "all", 1)).total, 0);
   } finally { store.close(); }
 });
 
 test("submission limits cover guests and users without blocking admin tracking", async () => {
-  const { store, adminToken, regularToken } = fixture();
+  const { store, adminToken, regularToken } = await fixture();
   const handlers = createReportHandlers(() => store, async () => [location], {
     global: new RateLimiter(3, 60000), submitter: new RateLimiter(1, 60000),
   });
@@ -141,9 +141,9 @@ test("submission limits cover guests and users without blocking admin tracking",
 });
 
 test("report history keeps the submitted location name after map changes and paginates by status", async () => {
-  const { store, handlers, admin, adminToken, setLocations } = fixture();
+  const { store, handlers, admin, adminToken, setLocations } = await fixture();
   try {
-    for (let index = 0; index < 27; index++) createReport(store, location, `Report ${index}`, null);
+    for (let index = 0; index < 27; index++) await createReport(store, location, `Report ${index}`, null);
     setLocations([]);
     assert.equal((await handlers.submit(request("POST", undefined, reportBody))).status, 404);
     let page = await (await handlers.list(request("GET", adminToken, undefined, "?status=all&page=1"))).json();
@@ -154,16 +154,16 @@ test("report history keeps the submitted location name after map changes and pag
     assert.equal(page.pageCount, 2);
     page = await (await handlers.list(request("GET", adminToken, undefined, "?status=all&page=2"))).json();
     assert.deepEqual(page.reports.map((report: { id: number }) => report.id), [2, 1]);
-    setReportStatus(store, 1, "resolved", admin.id);
-    setReportStatus(store, 2, "resolved", admin.id);
-    page = listReports(store, "open", 2);
+    await setReportStatus(store, 1, "resolved", admin.id);
+    await setReportStatus(store, 2, "resolved", admin.id);
+    page = await listReports(store, "open", 2);
     assert.equal(page.page, 1);
     assert.equal(page.pageCount, 1);
     assert.deepEqual(page.counts, { open: 25, resolved: 2 });
   } finally { store.close(); }
 });
 
-test("report migration preserves accounts, sessions and favorites; reports survive restart and account deletion", () => {
+test("report migration preserves accounts, sessions and favorites; reports survive restart and account deletion", async () => {
   const directory = mkdtempSync(join(tmpdir(), "fanmap-reports-test-"));
   const path = join(directory, "auth.sqlite");
   let store = new AuthStore(path);
@@ -171,26 +171,26 @@ test("report migration preserves accounts, sessions and favorites; reports survi
   const previousShared = shared.fanmapAuthStore;
   const previousPath = process.env.FANMAP_AUTH_DB;
   try {
-    const user = store.createUser("existing@example.com", "test-hash");
-    const session = store.createSession(user.id);
-    store.addFavorite(user.id, location.properties.id);
-    store.database.exec("DROP TABLE location_reports");
+    const user = await store.createUser("existing@example.com", "test-hash");
+    const session = await store.createSession(user.id);
+    await store.addFavorite(user.id, location.properties.id);
+    await (await store.database()).execute("DROP TABLE location_reports");
     shared.fanmapAuthStore = { path: resolve(path), version: 3, store };
     process.env.FANMAP_AUTH_DB = path;
     store = getAuthStore();
-    assert.deepEqual(store.findSession(session.token), user);
-    assert.deepEqual(store.listFavoriteIds(user.id), [location.properties.id]);
-    const id = createReport(store, location, reportBody.message, user);
-    const admin = store.setLocalAdmin("admin", "test-hash");
-    setReportStatus(store, id, "resolved", admin.id);
+    assert.deepEqual((await store.findSession(session.token)), user);
+    assert.deepEqual((await store.listFavoriteIds(user.id)), [location.properties.id]);
+    const id = await createReport(store, location, reportBody.message, user);
+    const admin = await store.setLocalAdmin("admin", "test-hash");
+    await setReportStatus(store, id, "resolved", admin.id);
     store.close();
     store = new AuthStore(path);
-    assert.equal(listReports(store, "resolved", 1).reports[0].id, id);
-    store.database.prepare("DELETE FROM users WHERE id IN (?, ?)").run(user.id, admin.id);
-    const report = listReports(store, "resolved", 1).reports[0];
+    assert.equal((await listReports(store, "resolved", 1)).reports[0].id, id);
+    await (await store.database()).execute({ sql: "DELETE FROM users WHERE id IN (?, ?)", args: [user.id, admin.id] });
+    const report = (await listReports(store, "resolved", 1)).reports[0];
     assert.equal(report.reporterType, "registered");
     assert.equal(report.message, reportBody.message);
-    const internal = store.database.prepare("SELECT reporter_user_id, reviewed_by FROM location_reports WHERE id = ?").get(id);
+    const internal = (await (await store.database()).execute({ sql: "SELECT reporter_user_id, reviewed_by FROM location_reports WHERE id = ?", args: [id] })).rows[0];
     assert.equal(internal?.reporter_user_id, null);
     assert.equal(internal?.reviewed_by, null);
   } finally {

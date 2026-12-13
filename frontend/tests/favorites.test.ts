@@ -25,9 +25,9 @@ function request(method = "GET", cookie?: string, body?: unknown, headers: Recor
   });
 }
 
-function signIn(store: AuthStore, email: string) {
-  const user = store.createUser(email, "test-hash");
-  const session = store.createSession(user.id);
+async function signIn(store: AuthStore, email: string) {
+  const user = await store.createUser(email, "test-hash");
+  const session = await store.createSession(user.id);
   return { user, cookie: `${SESSION_COOKIE}=${session.token}`, session };
 }
 
@@ -41,9 +41,9 @@ test("guests and invalid, expired, revoked sessions cannot list or mutate saved 
   const store = new AuthStore(":memory:");
   const handlers = createFavoriteHandlers(() => store, () => knownIds);
   try {
-    const { user, cookie, session } = signIn(store, "registered@example.com");
-    const expired = store.createSession(user.id, Date.now() - SESSION_MAX_AGE * 1000);
-    store.revokeSession(session.token);
+    const { user, cookie, session } = await signIn(store, "registered@example.com");
+    const expired = await store.createSession(user.id, Date.now() - SESSION_MAX_AGE * 1000);
+    await store.revokeSession(session.token);
     const cookies = [undefined, `${SESSION_COOKIE}=forged`, cookie, `${SESSION_COOKIE}=${expired.token}`];
     for (const rejectedCookie of cookies) {
       const responses = [
@@ -56,7 +56,7 @@ test("guests and invalid, expired, revoked sessions cannot list or mutate saved 
         assert.equal(response.headers.get("cache-control"), "no-store");
       }
     }
-    assert.deepEqual(store.listFavoriteIds(user.id), []);
+    assert.deepEqual((await store.listFavoriteIds(user.id)), []);
   } finally {
     store.close();
   }
@@ -66,8 +66,8 @@ test("saved locations are private to each account and saves/removals are idempot
   const store = new AuthStore(":memory:");
   const handlers = createFavoriteHandlers(() => store, () => knownIds);
   try {
-    const first = signIn(store, "first@example.com");
-    const second = signIn(store, "second@example.com");
+    const first = await signIn(store, "first@example.com");
+    const second = await signIn(store, "second@example.com");
     assert.deepEqual(await (await handlers.list(request("GET", first.cookie))).json(), { locationIds: [] });
     for (let repeat = 0; repeat < 2; repeat += 1) {
       const saved = await handlers.add(request("PUT", first.cookie, { locationId: "library" }));
@@ -76,10 +76,10 @@ test("saved locations are private to each account and saves/removals are idempot
       assert.equal(saved.headers.get("vary"), "Cookie");
       assert.deepEqual(await saved.json(), { locationIds: ["library"] });
     }
-    assert.equal(store.database.prepare("SELECT COUNT(*) AS count FROM favorites").get()?.count, 1);
+    assert.equal((await (await store.database()).execute("SELECT COUNT(*) AS count FROM favorites")).rows[0]?.count, 1);
     assert.deepEqual(await (await handlers.list(request("GET", second.cookie))).json(), { locationIds: [] });
     await handlers.remove(request("DELETE", second.cookie, { locationId: "library" }));
-    assert.deepEqual(store.listFavoriteIds(first.user.id), ["library"]);
+    assert.deepEqual((await store.listFavoriteIds(first.user.id)), ["library"]);
     await handlers.add(request("PUT", second.cookie, { locationId: "office-of-the-registrar" }));
 
     for (let repeat = 0; repeat < 2; repeat += 1) {
@@ -87,8 +87,8 @@ test("saved locations are private to each account and saves/removals are idempot
       assert.equal(removed.status, 200);
       assert.deepEqual(await removed.json(), { locationIds: [] });
     }
-    assert.deepEqual(store.listFavoriteIds(second.user.id), ["office-of-the-registrar"]);
-    store.addFavorite(first.user.id, "obsolete-location");
+    assert.deepEqual((await store.listFavoriteIds(second.user.id)), ["office-of-the-registrar"]);
+    await store.addFavorite(first.user.id, "obsolete-location");
     const removedOld = await handlers.remove(request("DELETE", first.cookie, { locationId: "obsolete-location" }));
     assert.deepEqual(await removedOld.json(), { locationIds: [] });
   } finally {
@@ -100,9 +100,9 @@ test("registered users and admins can save catalog locations with pending coordi
   const store = new AuthStore(":memory:");
   const handlers = createFavoriteHandlers(() => store, getLaunchLocationIds);
   try {
-    const { cookie, user } = signIn(store, "admin@example.com");
-    assert.equal(store.promoteAdmin(user.email), true);
-    assert.equal(store.findSession(cookie.slice(SESSION_COOKIE.length + 1))?.role, "admin");
+    const { cookie, user } = await signIn(store, "admin@example.com");
+    assert.equal((await store.promoteAdmin(user.email)), true);
+    assert.equal((await store.findSession(cookie.slice(SESSION_COOKIE.length + 1)))?.role, "admin");
     // This launch catalog entry currently has geometry: null; location IDs are authoritative.
     const response = await handlers.add(request("PUT", cookie, { locationId: "office-of-the-registrar" }));
     assert.equal(response.status, 200);
@@ -116,7 +116,7 @@ test("malformed, injected, unknown, and oversized location requests never write 
   const store = new AuthStore(":memory:");
   const handlers = createFavoriteHandlers(() => store, () => knownIds);
   try {
-    const { cookie, user } = signIn(store, "validation@example.com");
+    const { cookie, user } = await signIn(store, "validation@example.com");
     for (const body of [
       null, [], {}, { locationId: 1 }, { locationId: "" }, { locationId: "a".repeat(129) },
       { locationId: " library" }, { locationId: "unknown-location" },
@@ -135,7 +135,7 @@ test("malformed, injected, unknown, and oversized location requests never write 
     assert.equal((await handlers.add(request("PUT", cookie, { locationId: "a".repeat(1100) }))).status, 413);
     const forgedDelete = await handlers.remove(request("DELETE", cookie, { locationId: "library", userId: "another-user" }));
     assert.equal(forgedDelete.status, 400);
-    assert.deepEqual(store.listFavoriteIds(user.id), []);
+    assert.deepEqual((await store.listFavoriteIds(user.id)), []);
   } finally {
     store.close();
   }
@@ -145,8 +145,8 @@ test("cross-origin saves and removals are rejected without changing an account's
   const store = new AuthStore(":memory:");
   const handlers = createFavoriteHandlers(() => store, () => knownIds);
   try {
-    const { cookie, user } = signIn(store, "origin@example.com");
-    store.addFavorite(user.id, "library");
+    const { cookie, user } = await signIn(store, "origin@example.com");
+    await store.addFavorite(user.id, "library");
     const invalidHeaders: Record<string, string>[] = [
       { origin: "https://attacker.example", "sec-fetch-site": "cross-site" },
       { origin: "http://localhost:3000/path" }, { origin: "null" }, { origin: "" },
@@ -157,7 +157,7 @@ test("cross-origin saves and removals are rejected without changing an account's
         assert.equal((await mutate(request("PUT", cookie, { locationId: "library" }, headers))).status, 403);
       }
     }
-    assert.deepEqual(store.listFavoriteIds(user.id), ["library"]);
+    assert.deepEqual((await store.listFavoriteIds(user.id)), ["library"]);
   } finally {
     store.close();
   }
@@ -167,13 +167,13 @@ test("mutation rate limits apply per account before database writes", async () =
   const store = new AuthStore(":memory:");
   const handlers = createFavoriteHandlers(() => store, () => knownIds, new RateLimiter(1, 60 * 1000));
   try {
-    const first = signIn(store, "limited@example.com");
-    const second = signIn(store, "unlimited@example.com");
+    const first = await signIn(store, "limited@example.com");
+    const second = await signIn(store, "unlimited@example.com");
     assert.equal((await handlers.add(request("PUT", first.cookie, { locationId: "library" }))).status, 200);
     const limited = await handlers.remove(request("DELETE", first.cookie, { locationId: "library" }));
     assert.equal(limited.status, 429);
     assert.equal(limited.headers.get("retry-after"), "60");
-    assert.deepEqual(store.listFavoriteIds(first.user.id), ["library"]);
+    assert.deepEqual((await store.listFavoriteIds(first.user.id)), ["library"]);
     assert.equal((await handlers.add(request("PUT", second.cookie, { locationId: "library" }))).status, 200);
     assert.equal((await handlers.list(request("GET", first.cookie))).status, 200);
   } finally {
@@ -181,31 +181,31 @@ test("mutation rate limits apply per account before database writes", async () =
   }
 });
 
-test("SQLite persists saved locations across restarts and deletes them with their account", () => {
+test("SQLite persists saved locations across restarts and deletes them with their account", async () => {
   const directory = mkdtempSync(join(tmpdir(), "fanmap-favorites-test-"));
   const path = join(directory, "auth.sqlite");
   let store = new AuthStore(path);
   try {
-    const first = signIn(store, "persistent@example.com");
-    const second = signIn(store, "other@example.com");
-    store.addFavorite(first.user.id, "library");
-    store.addFavorite(second.user.id, "library");
+    const first = await signIn(store, "persistent@example.com");
+    const second = await signIn(store, "other@example.com");
+    await store.addFavorite(first.user.id, "library");
+    await store.addFavorite(second.user.id, "library");
     store.close();
     store = new AuthStore(path);
-    assert.deepEqual(store.listFavoriteIds(first.user.id), ["library"]);
-    assert.deepEqual(store.listFavoriteIds(second.user.id), ["library"]);
-    assert.throws(() => store.addFavorite("missing-user", "library"));
-    store.database.prepare("DELETE FROM users WHERE id = ?").run(first.user.id);
-    assert.deepEqual(store.listFavoriteIds(first.user.id), []);
-    assert.equal(store.findSession(first.session.token), null);
-    assert.deepEqual(store.listFavoriteIds(second.user.id), ["library"]);
+    assert.deepEqual((await store.listFavoriteIds(first.user.id)), ["library"]);
+    assert.deepEqual((await store.listFavoriteIds(second.user.id)), ["library"]);
+    await assert.rejects(() => store.addFavorite("missing-user", "library"));
+    await (await store.database()).execute({ sql: "DELETE FROM users WHERE id = ?", args: [first.user.id] });
+    assert.deepEqual((await store.listFavoriteIds(first.user.id)), []);
+    assert.equal((await store.findSession(first.session.token)), null);
+    assert.deepEqual((await store.listFavoriteIds(second.user.id)), ["library"]);
   } finally {
     store.close();
     removeTestDirectory(directory);
   }
 });
 
-test("an existing auth database and hot-reloaded store gain favorites without losing users or sessions", () => {
+test("an existing auth database and hot-reloaded store gain favorites without losing users or sessions", async () => {
   const directory = mkdtempSync(join(tmpdir(), "fanmap-favorites-test-"));
   const path = join(directory, "auth.sqlite");
   const oldStore = new AuthStore(path);
@@ -216,16 +216,16 @@ test("an existing auth database and hot-reloaded store gain favorites without lo
   const previousPath = process.env.FANMAP_AUTH_DB;
   let currentStore: AuthStore | undefined;
   try {
-    const { user, session } = signIn(oldStore, "existing@example.com");
-    oldStore.database.exec("DROP TABLE favorites");
+    const { user, session } = await signIn(oldStore, "existing@example.com");
+    await (await oldStore.database()).execute("DROP TABLE favorites");
     process.env.FANMAP_AUTH_DB = path;
     shared.fanmapAuthStore = { path: resolve(path), store: oldStore };
     currentStore = getAuthStore();
     assert.notEqual(currentStore, oldStore);
-    assert.deepEqual(currentStore.findSession(session.token), user);
-    assert.deepEqual(currentStore.listFavoriteIds(user.id), []);
-    currentStore.addFavorite(user.id, "library");
-    assert.deepEqual(currentStore.listFavoriteIds(user.id), ["library"]);
+    assert.deepEqual((await currentStore.findSession(session.token)), user);
+    assert.deepEqual((await currentStore.listFavoriteIds(user.id)), []);
+    await currentStore.addFavorite(user.id, "library");
+    assert.deepEqual((await currentStore.listFavoriteIds(user.id)), ["library"]);
     assert.equal(getAuthStore(), currentStore);
   } finally {
     if (currentStore) currentStore.close();

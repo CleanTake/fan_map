@@ -77,16 +77,16 @@ export function createFavoriteHandlers(
   locationIds: LocationIdsProvider,
   limits = new RateLimiter(60, 60 * 1000),
 ) {
-  function currentUser(request: Request) {
+  async function currentUser(request: Request) {
     const database = store();
-    const user = database.findSession(readSessionToken(request));
+    const user = await database.findSession(readSessionToken(request));
     if (!user) throw new HttpError(401, "Sign in to save locations.");
     return { database, user };
   }
 
   async function mutate(request: Request, save: boolean): Promise<Response> {
     try {
-      const { database, user } = currentUser(request);
+      const { database, user } = await currentUser(request);
       if (!isSameOrigin(request)) throw new HttpError(403, "Please save locations from FanMap.");
       if (!limits.consume(user.id)) throw new HttpError(429, "Too many changes. Please try again in a minute.");
       const locationId = await readLocationId(request);
@@ -94,9 +94,9 @@ export function createFavoriteHandlers(
         throw new HttpError(400, "This location is not available to save.");
       }
       // Removing an old saved entry remains possible after it leaves the catalog.
-      if (save) database.addFavorite(user.id, locationId);
-      else database.removeFavorite(user.id, locationId);
-      return json({ locationIds: database.listFavoriteIds(user.id) });
+      if (save) await database.addFavorite(user.id, locationId);
+      else await database.removeFavorite(user.id, locationId);
+      return json({ locationIds: await database.listFavoriteIds(user.id) });
     } catch (error) {
       return failure(error);
     }
@@ -105,8 +105,8 @@ export function createFavoriteHandlers(
   return {
     async list(request: Request): Promise<Response> {
       try {
-        const { database, user } = currentUser(request);
-        return json({ locationIds: database.listFavoriteIds(user.id) });
+        const { database, user } = await currentUser(request);
+        return json({ locationIds: await database.listFavoriteIds(user.id) });
       } catch (error) {
         return failure(error);
       }

@@ -668,7 +668,8 @@
       "id": "place-8712639c-1e87-41fe-8b05-efc0b89fd9a4",
       "name": "Parking Lot 6",
       "category": "parking",
-      "description": "Reserved Permit \nOut-of-town students only (must live outside London / LTC service area; requires lottery/application via the Fanshawe Parking Portal)\n$60/mo, $200/term, or $400 (2 terms)"
+      "description": "Reserved Permit \nOut-of-town students only (must live outside London / LTC service area; requires lottery/application via the Fanshawe Parking Portal)\n$60/mo, $200/term, or $400 (2 terms)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -1388,7 +1389,12 @@
       "id": "place-d5f29955-ac53-4123-96be-6b0f90b228ef",
       "name": "Entrance to Building F",
       "category": "entrance",
-      "description": ""
+      "description": "",
+      "buildingCode": "F",
+      "navigationCoordinates": [
+        -81.19935379111746,
+        43.01345639337478
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2076,7 +2082,12 @@
       "id": "place-8ed183cf-cb0e-4fb6-b84c-c9d2965b7fad",
       "name": "Entrance to Building M",
       "category": "entrance",
-      "description": ""
+      "description": "",
+      "buildingCode": "M",
+      "navigationCoordinates": [
+        -81.19825367351031,
+        43.01442216520649
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2348,7 +2359,8 @@
       "id": "place-2cff4312-5491-488c-ac9b-2f1d31d85ea0",
       "name": "Parking P10",
       "category": "parking",
-      "description": "Metered Parking \n$3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking \n$3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2364,7 +2376,8 @@
       "id": "place-5f85576f-4bdb-4f2a-ae1f-a50c9deee02e",
       "name": "Parking P10",
       "category": "parking",
-      "description": "Metered Parking \n$3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking \n$3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2396,7 +2409,8 @@
       "id": "place-36226d13-a440-4c13-9f51-19b4319f889e",
       "name": "Parking Lot 4",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2428,7 +2442,8 @@
       "id": "place-b66a4022-5bdc-4ec4-a7ba-c51c352aa28b",
       "name": "Parking P7",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2444,7 +2459,8 @@
       "id": "place-5a82de10-41c7-44e8-97e3-c3a4e152f623",
       "name": "Parking P8",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2460,7 +2476,8 @@
       "id": "place-c280a40d-d2d7-4fe0-915b-9f9074519ecf",
       "name": "Parking P8",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2476,7 +2493,8 @@
       "id": "place-49305db7-be0b-4559-90b7-8ebd51115d10",
       "name": "Parking P6",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2492,7 +2510,8 @@
       "id": "place-449a4f55-f0b2-4285-8fef-28112ba6b73a",
       "name": "Parking P6",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2508,7 +2527,8 @@
       "id": "place-ad23037c-102c-409d-b57d-560b743db12f",
       "name": "Parking P13",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2524,7 +2544,8 @@
       "id": "place-898bb68f-57c9-4aa2-bb60-0808aa2d53fa",
       "name": "Parking P5",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2540,7 +2561,8 @@
       "id": "place-6f544e4f-3460-4be4-a464-8d79d71bd118",
       "name": "Parking P5",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2556,7 +2578,8 @@
       "id": "place-54087c0f-ff09-4acc-beec-e9cc6a3a6208",
       "name": "Parking P4",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2572,7 +2595,8 @@
       "id": "place-783b4031-ad89-44ff-a264-0b18f8174d9f",
       "name": "Parking P3",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2604,7 +2628,8 @@
       "id": "place-07bc4257-0407-4bd6-b90f-2e3d4068c9b8",
       "name": "Parking P2",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2620,7 +2645,8 @@
       "id": "place-6f1da630-9fe8-44d4-9480-04a801e9d9f0",
       "name": "Parking P12",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2636,7 +2662,8 @@
       "id": "place-deac437c-249d-4936-8782-839ef2bbc75b",
       "name": "Parking Lot 11",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2652,7 +2679,8 @@
       "id": "place-bcc92460-ebcb-4495-9068-41eae689bec4",
       "name": "Parking P10",
       "category": "parking",
-      "description": "Metered Parking $3.50/hr ($12.50 daily max)"
+      "description": "Metered Parking $3.50/hr ($12.50 daily max)",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2668,7 +2696,8 @@
       "id": "place-2a216a5f-626c-4cdf-ac79-683ea474fc4f",
       "name": "Parking P1",
       "category": "parking",
-      "description": ""
+      "description": "",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2684,7 +2713,12 @@
       "id": "place-88bd116f-946c-48f3-b203-4d8dc4537f57",
       "name": "Building C",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "C",
+      "navigationCoordinates": [
+        -81.20159270875214,
+        43.01219908907331
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2700,7 +2734,12 @@
       "id": "place-60f67074-70b7-48e8-8058-c25f1ea13848",
       "name": "Building T",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "T",
+      "navigationCoordinates": [
+        -81.2014661021006,
+        43.01112411269078
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2732,7 +2771,11 @@
       "id": "place-3237acf6-3497-4a25-a49a-668c64f0ddf3",
       "name": "Building A",
       "category": "building",
-      "description": ""
+      "description": "",
+      "navigationCoordinates": [
+        -81.19849777982598,
+        43.01231794042769
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2748,7 +2791,12 @@
       "id": "place-78987c44-9ff8-4864-a57a-7458f895efbe",
       "name": "Building D",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "D",
+      "navigationCoordinates": [
+        -81.19982361870741,
+        43.01261343673308
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2764,7 +2812,12 @@
       "id": "place-1915a323-e60a-4e5d-a7dd-294919e0a26c",
       "name": "Building E",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "E",
+      "navigationCoordinates": [
+        -81.19906147657352,
+        43.0129853310328
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2780,7 +2833,12 @@
       "id": "place-513cc8bb-a1f4-46eb-bef1-de719869054a",
       "name": "Building F",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "F",
+      "navigationCoordinates": [
+        -81.19940113758896,
+        43.013126931026406
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2796,7 +2854,12 @@
       "id": "place-c06ab91e-84b5-4fe2-8600-bd344e4ea85e",
       "name": "Building L",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "L",
+      "navigationCoordinates": [
+        -81.20012994092818,
+        43.01321545274546
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2812,7 +2875,12 @@
       "id": "place-e62f165b-7009-4d16-bfd5-387ffd315589",
       "name": "Building SUB",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "SUB",
+      "navigationCoordinates": [
+        -81.200563690414,
+        43.01308930593897
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2828,7 +2896,12 @@
       "id": "place-be1b17e0-db64-4bfa-b90e-f81dc75dc0ac",
       "name": "Building SC",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "SC",
+      "navigationCoordinates": [
+        -81.20180876288154,
+        43.013939128805
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2844,7 +2917,12 @@
       "id": "place-5540f304-9547-40de-a706-df4dc392ea0b",
       "name": "Building R2",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "R2",
+      "navigationCoordinates": [
+        -81.2023568507297,
+        43.01360946120219
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2860,7 +2938,9 @@
       "id": "place-9a033e4c-ee53-42c1-8323-dd5f6aa3dabb",
       "name": "Building R3",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "R3",
+      "navigationStatus": "pending-access-review"
     },
     "geometry": {
       "type": "Point",
@@ -2876,7 +2956,12 @@
       "id": "place-86c5e0f1-b92e-4137-8cb3-b6582b314b7b",
       "name": "Building R1",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "R1",
+      "navigationCoordinates": [
+        -81.20086282472292,
+        43.01404396209804
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2892,7 +2977,12 @@
       "id": "place-0208c44d-b181-4fec-8214-12e1c04c8de9",
       "name": "Building G",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "G",
+      "navigationCoordinates": [
+        -81.20067006063502,
+        43.01362927810879
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2908,7 +2998,12 @@
       "id": "place-cceaf25e-b10a-4b91-9187-6ace60fb9660",
       "name": "Building K",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "K",
+      "navigationCoordinates": [
+        -81.19964694328776,
+        43.014347490398144
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2924,7 +3019,12 @@
       "id": "place-777a5942-c4c4-4dc8-ad48-030f209e2b43",
       "name": "Building H",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "H",
+      "navigationCoordinates": [
+        -81.19900864119367,
+        43.01393217628252
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -2940,7 +3040,12 @@
       "id": "place-f5139bd5-4f79-4e60-a1d5-b0a3bed8367b",
       "name": "Building M",
       "category": "building",
-      "description": ""
+      "description": "",
+      "buildingCode": "M",
+      "navigationCoordinates": [
+        -81.1985428398342,
+        43.01433806901673
+      ]
     },
     "geometry": {
       "type": "Point",
@@ -3228,6 +3333,9 @@
       "id": "place-7773bf64-463c-4d93-a31c-e7f622ab9c51",
       "name": "Library Learning Commons",
       "category": "room",
+      "roomCode": "F1066",
+      "buildingCode": "F",
+      "floor": 1,
       "description": "F1066\nMon - Fri: 9am - 5pm"
     },
     "geometry": {
@@ -3436,6 +3544,9 @@
       "id": "place-0868e09f-4a17-49f9-8120-65f60956342e",
       "name": "Study Room A1013",
       "category": "room",
+      "roomCode": "A1013",
+      "buildingCode": "A",
+      "floor": 1,
       "description": "https://fanshawec.libcal.com/spaces?lid=2360&gid=8260&c=0"
     },
     "geometry": {
@@ -3445,6 +3556,19 @@
         43.0123793
       ]
     }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "study-room-a2020",
+      "name": "Study Room A2020",
+      "category": "room",
+      "roomCode": "A2020",
+      "buildingCode": "A",
+      "floor": 2,
+      "description": "https://fanshawec.libcal.com/spaces?lid=2360&gid=6976&c=0"
+    },
+    "geometry": null
   },
   {
     "type": "Feature",
@@ -3500,6 +3624,9 @@
       "id": "place-c8a1fe14-8f61-4134-93ac-ba8e78b905e7",
       "name": "Mend",
       "category": "room",
+      "roomCode": "A1001",
+      "buildingCode": "A",
+      "floor": 1,
       "description": ""
     },
     "geometry": {
@@ -3507,6 +3634,306 @@
       "coordinates": [
         -81.19851910278253,
         43.01197132138191
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-building-n",
+      "name": "Building N",
+      "category": "building",
+      "description": "Building N labelled on the supplied campus reference map. Walking access is awaiting review.",
+      "buildingCode": "N",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationStatus": "pending-access-review"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19878148454383,
+        43.01496976577146
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-building-u",
+      "name": "Building U",
+      "category": "building",
+      "description": "Building U labelled on the supplied campus reference map. Walking access is awaiting review.",
+      "buildingCode": "U",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationStatus": "pending-access-review"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20585453103534,
+        43.0126523307287
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-colvin-atrium",
+      "name": "James A. Colvin Atrium",
+      "category": "room",
+      "description": "James A. Colvin Atrium labelled on the supplied campus reference map.",
+      "buildingCode": "B",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationCoordinates": [
+        -81.20067678223938,
+        43.01165416347715
+      ]
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20084546259498,
+        43.01160510516939
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-alumni-lecture-theatre",
+      "name": "Alumni Lecture Theatre",
+      "category": "room",
+      "description": "Alumni Lecture Theatre labelled on the supplied campus reference map.",
+      "buildingCode": "D",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationCoordinates": [
+        -81.19914840405475,
+        43.01212871735552
+      ]
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19907329201659,
+        43.01217059468936
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-parking-office-map-label",
+      "name": "Parking Office (D1018 map label)",
+      "category": "service",
+      "description": "The supplied plan labels Parking Office D1018 here. The existing current catalog lists FANCard, Parking and Lockers at E2020; that separate record is retained. Current use of this map-labelled office needs confirmation. Walking access is awaiting review.",
+      "buildingCode": "D",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationStatus": "pending-access-review"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20050730819298,
+        43.01256483909458
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-parking-information-booth",
+      "name": "Parking and Information Booth",
+      "category": "service",
+      "description": "Position follows the callout arrow at the main entrance, rather than the large question-mark label.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19749949951775,
+        43.01405056580387
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-washrooms-lot-4",
+      "name": "Washrooms near Parking Lot 4",
+      "category": "service",
+      "description": "Washroom landmark shown beside Lot 4 on the reference plan.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20237662085273,
+        43.01252198667757
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-main-gate",
+      "name": "Main Campus Entrance",
+      "category": "entrance",
+      "description": "Main campus road entrance marked on the east side of the supplied plan.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19694808452081,
+        43.01419089899479
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-cheapside-gate",
+      "name": "Cheapside Street Entrance",
+      "category": "entrance",
+      "description": "Cheapside Street Entrance labelled on the supplied campus reference map.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20654434120416,
+        43.013713724075046
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-oxford-gate",
+      "name": "Oxford Street Entrance",
+      "category": "entrance",
+      "description": "Oxford Street Entrance labelled on the supplied campus reference map.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20207854031113,
+        43.01057538711948
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-meter-p10",
+      "name": "Metered Parking P10 (Technology Drive)",
+      "category": "parking",
+      "description": "Metered Parking P10 (Technology Drive) labelled on the supplied campus reference map. Walking access is awaiting review.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationStatus": "pending-access-review"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.20141608717793,
+        43.01205013408222
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-meter-p11",
+      "name": "Metered Parking P11",
+      "category": "parking",
+      "description": "Metered Parking P11 labelled on the supplied campus reference map. Walking access is awaiting review.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationStatus": "pending-access-review"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19863622884333,
+        43.011636641244635
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-meter-p12",
+      "name": "Metered Parking P12 (London Lane)",
+      "category": "parking",
+      "description": "Metered Parking P12 (London Lane) labelled on the supplied campus reference map. Walking access is awaiting review.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationStatus": "pending-access-review"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19728217192868,
+        43.01202043219647
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "properties": {
+      "id": "campus-meter-p12-lot11",
+      "name": "Metered Parking P12 (Lot 11 south)",
+      "category": "parking",
+      "description": "Metered Parking P12 (Lot 11 south) labelled on the supplied campus reference map. Walking access is awaiting review.",
+      "sourceIds": [
+        "user-campus-plan"
+      ],
+      "resolutionStatus": "reference-map-landmark",
+      "navigationStatus": "pending-access-review"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -81.19751980325509,
+        43.012231772488136
       ]
     }
   }
