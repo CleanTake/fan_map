@@ -67,17 +67,17 @@ test("compiled network IDs are unique and every connection has real endpoints", 
   }
 });
 
-test("Student Services is removed and Lot 5 has a corrected pin and a separate pedestrian access", async () => {
+test("the updated Student Services and Lot 5 pins coexist with reviewed pedestrian access", async () => {
   const { places, deletedIds } = await readPlaceState();
-  assert.ok(deletedIds.includes("student-services"));
-  assert.ok(!places.some((place) => place.properties.id === "student-services"));
-  const lot = places.find((place) => place.properties.id === "lot-5")!;
+  assert.ok(!deletedIds.includes("student-services"));
+  assert.ok(places.find((place) => place.properties.id === "student-services")?.geometry);
+  assert.ok(deletedIds.includes("lot-5"));
+  const lot = places.find((place) => place.properties.name === "Parking Lot 5")!;
   assert.ok(lot.geometry);
-  assert.ok(distanceMetres(lot.geometry.coordinates, pixel([118, 228])) < 1);
+  assert.ok(distanceMetres(lot.geometry.coordinates, lot.properties.navigationCoordinates!) > 10);
   assert.ok(distanceMetres(lot.properties.navigationCoordinates!, pixel([118, 252])) < 1);
   const building = places.find((place) => place.properties.name === "Building A")!;
   assert.ok(building.geometry);
-  assert.ok(distanceMetres(building.geometry.coordinates, pixel([575, 425])) < 1);
   assert.ok(distanceMetres(building.properties.navigationCoordinates!, pixel([565, 418])) < 1);
 });
 

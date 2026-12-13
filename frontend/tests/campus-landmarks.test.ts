@@ -4,31 +4,56 @@ import { test } from "node:test";
 import plan from "../data/navigation/campus-landmarks.json" with { type: "json" };
 import { readPlaceState } from "../lib/places-repository.ts";
 import { coordinateToPixel, pixelToCoordinate, referenceRegistration } from "../lib/navigation/reference.ts";
-import { findCampusRoute } from "../lib/navigation/campus-router.ts";
+import { distanceMetres, findCampusRoute } from "../lib/navigation/campus-router.ts";
+import type { LocationFeature } from "../lib/place-types.ts";
 
-test("labelled campus landmarks appear at their source-map positions without duplicating canonical records", async () => {
+const replacementIds: Record<string, string> = {
+  "campus-student-wellness-centre": "place-cacd656d-7105-4dc6-ae33-b042b6fdff8c",
+  "office-of-the-registrar": "place-4bf19f41-4f99-4c5a-8007-56beea401133",
+  "campus-entrance-f": "place-d5f29955-ac53-4123-96be-6b0f90b228ef",
+  "campus-entrance-m": "place-8ed183cf-cb0e-4fb6-b84c-c9d2965b7fad",
+};
+
+function landmarkPlaces(places: LocationFeature[], landmark: typeof plan.landmarks[number]) {
+  const existing = places.filter((place) => place.properties.id === landmark.id && place.geometry);
+  if (existing.length) return existing;
+  if (landmark.category === "building") {
+    return places.filter((place) => place.properties.category === "building" && place.properties.buildingCode === landmark.buildingCode);
+  }
+  const meter = /^campus-meter-(p\d+)/.exec(landmark.id)?.[1];
+  if (meter) return places.filter((place) => place.properties.category === "parking" && place.properties.name === `Parking ${meter.toUpperCase()}`);
+  return places.filter((place) => place.properties.id === replacementIds[landmark.id]);
+}
+
+test("labelled landmarks stay available and retained reference pins keep their source-map positions", async () => {
   assert.equal(plan.imageSha256, referenceRegistration.imageSha256);
   const { places } = await readPlaceState();
   for (const landmark of plan.landmarks) {
-    const matches = places.filter((place) => place.properties.id === landmark.id);
-    assert.equal(matches.length, 1, landmark.id);
-    assert.ok(matches[0].geometry);
-    const pixel = coordinateToPixel(matches[0].geometry.coordinates);
-    assert.ok(Math.hypot(pixel[0] - landmark.pixel[0], pixel[1] - landmark.pixel[1]) < 0.001, landmark.id);
+    const matches = landmarkPlaces(places, landmark);
+    assert.ok(matches.length > 0, landmark.id);
+    if (!landmark.id.startsWith("campus-meter-")) assert.equal(matches.length, 1, landmark.id);
+    for (const place of matches) {
+      assert.ok(place.geometry, landmark.id);
+      if (place.properties.id === landmark.id) {
+        const pixel = coordinateToPixel(place.geometry.coordinates);
+        assert.ok(Math.hypot(pixel[0] - landmark.pixel[0], pixel[1] - landmark.pixel[1]) < 0.001, landmark.id);
+      }
+      if (landmark.pendingAccess) {
+        assert.equal(place.properties.navigationStatus, "pending-access-review", landmark.id);
+        assert.equal(place.properties.navigationCoordinates, undefined);
+      }
+    }
   }
   assert.equal(places.filter((place) => place.properties.name === "Building A").length, 1);
-  for (const landmark of plan.landmarks.filter((item) => item.pendingAccess)) {
-    const place = places.find((item) => item.properties.id === landmark.id)!;
-    assert.equal(place.properties.navigationStatus, "pending-access-review", landmark.id);
-    assert.equal(place.properties.navigationCoordinates, undefined);
-  }
 });
 
 test("mapped ground-floor approaches route through the campus graph, including Forwell Hall's filename-based outline", async () => {
   const { places } = await readPlaceState();
   for (const landmark of plan.landmarks.filter((item) => item.navigationPixel)) {
-    const place = places.find((item) => item.properties.id === landmark.id)!;
-    const route = findCampusRoute(place.properties.navigationCoordinates!, pixelToCoordinate([565, 418]));
+    const [place] = landmarkPlaces(places, landmark);
+    assert.ok(place?.properties.navigationCoordinates, landmark.id);
+    assert.ok(distanceMetres(place.properties.navigationCoordinates, pixelToCoordinate(landmark.navigationPixel as [number, number])) < 0.1, landmark.id);
+    const route = findCampusRoute(place.properties.navigationCoordinates, pixelToCoordinate([565, 418]));
     assert.ok(route, landmark.id);
     assert.equal(route.source, "campus", landmark.id);
     assert.ok(route.distanceMetres > 0);

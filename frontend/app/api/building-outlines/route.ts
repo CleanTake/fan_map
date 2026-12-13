@@ -26,29 +26,40 @@ const BUILDING_OUTLINES = [
 ] as const;
 
 export async function GET() {
-  const collections = await Promise.all(
-    BUILDING_OUTLINES.map(async ([outlineKey, filename]) => {
-      const contents = await readFile(resolve(OUTLINES_DIR, filename), "utf8");
-      const collection = JSON.parse(contents) as GeoJSON.FeatureCollection;
-      return collection.features.map((feature) => {
-        const properties = feature.properties ?? {};
-        const taggedHeight = Number(properties.height);
-        const levels = Number(properties["building:levels"]);
-        const height = Number.isFinite(taggedHeight) && taggedHeight > 0
-          ? taggedHeight
-          : Number.isFinite(levels) && levels > 0
-            ? levels * 3
-            : 10;
+  try {
+    const collections = await Promise.all(
+      BUILDING_OUTLINES.map(async ([outlineKey, filename]) => {
+        const contents = await readFile(resolve(OUTLINES_DIR, filename), "utf8");
+        const collection = JSON.parse(contents) as GeoJSON.FeatureCollection;
+        return collection.features.map((feature) => {
+          const properties = feature.properties ?? {};
+          const taggedHeight = Number(properties.height);
+          const levels = Number(properties["building:levels"]);
+          const height = Number.isFinite(taggedHeight) && taggedHeight > 0
+            ? taggedHeight
+            : Number.isFinite(levels) && levels > 0
+              ? levels * 3
+              : 10;
 
-        return {
-          ...feature,
-          properties: { ...properties, outlineKey, extrusionHeight: height },
-        };
-      });
-    }),
-  );
+          return {
+            ...feature,
+            properties: { ...properties, outlineKey, extrusionHeight: height },
+          };
+        });
+      }),
+    );
 
-  return Response.json({ type: "FeatureCollection", features: collections.flat() });
+    return Response.json(
+      { type: "FeatureCollection", features: collections.flat() },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    console.error("Could not load building outlines:", error);
+    return Response.json(
+      { error: "Building outlines could not be loaded." },
+      { status: 500 },
+    );
+  }
 }
 
 export const runtime = "nodejs";
